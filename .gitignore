@@ -1,0 +1,6 @@
+*.o
+obj/
+push_swap
+libft/*.a
+checker_linux
+test/
