@@ -1,0 +1,12 @@
+PROJECT_NAME     = "libft"
+PROJECT_BRIEF    = "My own C library: libc functions, additional functions and linked lists (42 project)"
+INPUT            = .
+RECURSIVE        = YES
+FILE_PATTERNS    = *.c *.h *.md
+EXCLUDE          = docs main.c libft-tester
+OUTPUT_DIRECTORY = docs
+USE_MDFILE_AS_MAINPAGE = README.md
+GENERATE_LATEX   = NO
+EXTRACT_ALL      = YES
+EXTRACT_STATIC   = YES
+QUIET            = YES
