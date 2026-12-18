@@ -1,7 +1,7 @@
 NAME = push_swap
 CC = cc
 FLAGS = -Wall -Wextra -Werror
-INCLUDES = -I includes -I libft
+INCLUDES = -I includes -I libft/includes
 LIBFT = libft/libft.a
 HEADER = includes/push_swap.h
 
@@ -23,7 +23,7 @@ $(NAME) : $(LIBFT) $(OBJS)
 $(LIBFT):
 	make -C libft
 
-%o: %c $(HEADER)
+%.o: %.c $(HEADER)
 	$(CC) $(FLAGS) $(INCLUDES) -c $< -o $@
 
 clean :
