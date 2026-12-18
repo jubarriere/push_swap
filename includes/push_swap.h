@@ -6,7 +6,7 @@
 /*   By: julbarri </var/spool/mail/julbarri>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:00:34 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/18 18:25:48 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/18 19:24:38 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ typedef struct s_node
 int					ft_parse_int(char *str, int *nb);
 void				ft_error(void);
 int					ft_duplicate(int argc, char **argv);
+t_node				*ft_node_new(int value);
 
 /* OPERATIONS */
 
