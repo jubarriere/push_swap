@@ -2,9 +2,7 @@
 # define PUSH_SWAP_H
 
 /* INCLUDES */
-
-#include "libft.h"
-
+#include <unistd.h>
 /* STRUCT */
 
 typedef	struct s_node
@@ -19,6 +17,17 @@ typedef	struct s_node
 /* PARSING */
 
 /* OPERATIONS */
+void	sa(t_node **a);
+void	sb(t_node **b);
+void	ss(t_node **a, t_node **b);
+void	ra(t_node **a);
+void	rb(t_node **b);
+void	rr(t_node **a, t_node **b);
+void	rra(t_node **a);
+void	rrb(t_node **b);
+void	rrr(t_node **a, t_node **b);
+void	pa(t_node **a, t_node **b);
+void	pb(t_node **b, t_node **a);
 
 /* SORTING */
 
