@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 #include "push_swap.h"
 
-static int	push(t_node**src, t_node **dst)
+static int	push(t_node **src, t_node **dst)
 {
 	t_node	*to_push;
 
@@ -24,14 +24,20 @@ static int	push(t_node**src, t_node **dst)
 	return (1);
 }
 
-void	pa(t_node **a, t_node **b)
+void	pa(t_data *data)
 {
-	if (push(b, a) == 1)
+	if (push(&data->b, &data->a) == 1)
+	{
 		write(1, "pa\n", 3);
+		data->count[PA]++;
+	}
 }
 
-void	pb(t_node **a, t_node **b)
+void	pb(t_data *data)
 {
-	if (push(a, b) == 1)
+	if (push(&data->a, &data->b) == 1)
+	{
 		write(1, "pb\n", 3);
+		data->count[PB]++;
+	}
 }

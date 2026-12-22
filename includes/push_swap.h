@@ -38,8 +38,8 @@ typedef struct s_node
 
 typedef struct s_data
 {
-	s_node			a;
-	s_node			b;
+	t_node			*a;
+	t_node			*b;
 	int				count[11];
 }					t_data;
 
@@ -48,17 +48,17 @@ typedef struct s_data
 /* PARSING */
 
 /* OPERATIONS */
-void				sa(t_node **a);
-void				sb(t_node **b);
-void				ss(t_node **a, t_node **b);
-void				ra(t_node **a);
-void				rb(t_node **b);
-void				rr(t_node **a, t_node **b);
-void				rra(t_node **a);
-void				rrb(t_node **b);
-void				rrr(t_node **a, t_node **b);
-void				pa(t_node **a, t_node **b);
-void				pb(t_node **a, t_node **b);
+void				sa(t_data *data);
+void				sb(t_data *data);
+void				ss(t_data *data);
+void				ra(t_data *data);
+void				rb(t_data *data);
+void				rr(t_data *data);
+void				rra(t_data *data);
+void				rrb(t_data *data);
+void				rrr(t_data *data);
+void				pa(t_data *data);
+void				pb(t_data *data);
 
 /* SORTING */
 

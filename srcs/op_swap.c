@@ -24,29 +24,39 @@ static int	swap (t_node **stack)
 	return (1);
 }
 
-void	sa(t_node **a)
+void	sa(t_data *data)
 {
-	if (swap (a) == 1)
+	if (swap (&data->a) == 1)
+	{
 		write(1, "sa\n", 3);
+		data->count[SA]++;
+	}
 }
 
-void	sb(t_node **b)
+void	sb(t_data *data)
 {
-	if (swap (b) == 1)
+	if (swap (&data->b) == 1)
+	{
 		write(1, "sb\n", 3);
+		data->count[SB]++;
+	}
+
 }
 
-void	ss(t_node **a, t_node **b)
+void	ss(t_data *data)
 {
 	int	a_swapped;
 	int	b_swapped;
 
 	a_swapped = 0;
 	b_swapped = 0;
-	if (swap(a) == 1)
+	if (swap(&data->a) == 1)
 		a_swapped = 1;
-	if (swap(b) == 1)
+	if (swap(&data->b) == 1)
 		b_swapped = 1;
 	if (a_swapped == 1 || b_swapped == 1)
+	{
 		write (1, "ss\n", 3);
+		data->count[SS]++;
+	}
 }

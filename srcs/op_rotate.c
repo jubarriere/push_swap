@@ -28,29 +28,39 @@ static int	rotate_stack(t_node**stack)
 	return (1);
 }
 
-void ra	(t_node **a)
+void ra	(t_data *data)
 {
-	if (rotate_stack(a) == 1)
+	if (rotate_stack(&data->a) == 1)
+	{
 		write(1, "ra\n", 3);
+		data->count[RA]++;
+	}
 }
 
-void rb	(t_node **b)
+void rb	(t_data *data)
 {
-	if (rotate_stack(b) == 1)
+	if (rotate_stack(&data->b) == 1)
+	{
 		write(1, "rb\n", 3);
+		data->count[RB]++;
+	}
+
 }
 
-void rr	(t_node **a, t_node **b)
+void rr	(t_data *data)
 {
 	int	a_rotated;
 	int	b_rotated;
 
 	a_rotated = 0;
 	b_rotated = 0;
-	if (rotate_stack(a) == 1)
+	if (rotate_stack(&data->a) == 1)
 		a_rotated = 1;
-	if (rotate_stack(b) == 1)
+	if (rotate_stack(&data->b) == 1)
 		b_rotated = 1;
 	if (a_rotated == 1 || b_rotated == 1)
+	{
 		write(1, "rr\n", 3);
+		data->count[RR]++;
+	}
 }
