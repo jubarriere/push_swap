@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 #include "push_swap.h"
 
-static int	rotate_stack(t_node**stack)
+static int	rotate_stack(t_node **stack)
 {
 	t_node	*first;
 	t_node	*last;
@@ -23,12 +23,12 @@ static int	rotate_stack(t_node**stack)
 	while (last->next)
 		last = last->next;
 	*stack = first->next;
-	first -> next = NULL;
+	first->next = NULL;
 	last->next = first;
 	return (1);
 }
 
-void ra	(t_data *data)
+void	ra(t_data *data)
 {
 	if (rotate_stack(&data->a) == 1)
 	{
@@ -37,17 +37,16 @@ void ra	(t_data *data)
 	}
 }
 
-void rb	(t_data *data)
+void	rb(t_data *data)
 {
 	if (rotate_stack(&data->b) == 1)
 	{
 		write(1, "rb\n", 3);
 		data->count[RB]++;
 	}
-
 }
 
-void rr	(t_data *data)
+void	rr(t_data *data)
 {
 	int	a_rotated;
 	int	b_rotated;

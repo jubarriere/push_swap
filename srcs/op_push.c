@@ -15,7 +15,7 @@ static int	push(t_node **src, t_node **dst)
 {
 	t_node	*to_push;
 
-	if (!src || !(*src)|| !dst)
+	if (!src || !(*src) || !dst)
 		return (0);
 	to_push = *src;
 	*src = to_push->next;

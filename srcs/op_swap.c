@@ -11,22 +11,22 @@
 /* ************************************************************************** */
 #include "push_swap.h"
 
-static int	swap (t_node **stack)
+static int	swap(t_node **stack)
 {
 	t_node	*tmp;
 
 	if (!stack || !*stack || !(*stack)->next)
 		return (0);
 	tmp = (*stack)->next;
-	(*stack)->next = tmp -> next;
-	tmp -> next = *stack;
+	(*stack)->next = tmp->next;
+	tmp->next = *stack;
 	*stack = tmp;
 	return (1);
 }
 
 void	sa(t_data *data)
 {
-	if (swap (&data->a) == 1)
+	if (swap(&data->a) == 1)
 	{
 		write(1, "sa\n", 3);
 		data->count[SA]++;
@@ -35,12 +35,11 @@ void	sa(t_data *data)
 
 void	sb(t_data *data)
 {
-	if (swap (&data->b) == 1)
+	if (swap(&data->b) == 1)
 	{
 		write(1, "sb\n", 3);
 		data->count[SB]++;
 	}
-
 }
 
 void	ss(t_data *data)
@@ -56,7 +55,7 @@ void	ss(t_data *data)
 		b_swapped = 1;
 	if (a_swapped == 1 || b_swapped == 1)
 	{
-		write (1, "ss\n", 3);
+		write(1, "ss\n", 3);
 		data->count[SS]++;
 	}
 }

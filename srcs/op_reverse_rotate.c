@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static int	rev_rotate_stack(t_node**stack)
+static int	rev_rotate_stack(t_node **stack)
 {
 	t_node	*last;
 	t_node	*before_last;
@@ -22,8 +22,8 @@ static int	rev_rotate_stack(t_node**stack)
 	before_last = *stack;
 	while (before_last->next->next)
 		before_last = before_last->next;
-	last = before_last -> next;
-	before_last -> next = NULL;
+	last = before_last->next;
+	before_last->next = NULL;
 	last->next = *stack;
 	*stack = last;
 	return (1);
@@ -32,10 +32,10 @@ static int	rev_rotate_stack(t_node**stack)
 void	rra(t_data *data)
 {
 	if (rev_rotate_stack(&data->a) == 1)
-		{
-			write(1, "rra\n", 4);
-			data->count[RRA]++;
-		}
+	{
+		write(1, "rra\n", 4);
+		data->count[RRA]++;
+	}
 }
 
 void	rrb(t_data *data)
@@ -59,8 +59,8 @@ void	rrr(t_data *data)
 	if (rev_rotate_stack(&data->b) == 1)
 		b_rotated = 1;
 	if (a_rotated == 1 || b_rotated == 1)
-		{
-			write(1, "rrr\n", 4);
-			data->count[RRR]++;
-		}
+	{
+		write(1, "rrr\n", 4);
+		data->count[RRR]++;
+	}
 }
