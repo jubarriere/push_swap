@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 14:22:54 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/16 15:57:51 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:42:53 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	ft_parse_int(char *str, int *nb)
 	res = 0;
 	if (str[i] == '-')
 		sign = -sign;
-	if (str[i] == '+')
+	if (str[i] == '+' || str[i] == '-')
 		i++;
 	start = i;
 	while (str[i] && ft_isdigit(str[i]))
@@ -38,4 +38,19 @@ int	ft_parse_int(char *str, int *nb)
 		return (0);
 	*nb = res * sign;
 	return (1);
+}
+
+void	ft_add_value(t_node **a, char *str)
+{
+	int		value;
+	t_node	*new;
+
+	if (!ft_parse_int(str, &value))
+		ft_error(a);
+	if (!ft_isunique(*a, value))
+		ft_error(a);
+	new = ft_node_new(value);
+	if (!new)
+		ft_error(a);
+	ft_node_add_back(a, new);
 }

@@ -6,38 +6,29 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 18:07:45 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/18 18:25:04 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:31:21 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_error(void)
+void	ft_error(t_node **a)
 {
+	ft_stack_free(a);
 	ft_putstr_fd("Error\n", 2);
 	exit(1);
 }
 
-int	ft_duplicate(int argc, char **argv)
+int	ft_isunique(t_node *stack, int value)
 {
-	int	nb_i;
-	int	nb_j;
-	int	i;
-	int	j;
+	t_node	*cur;
 
-	i = 1;
-	while (i < argc)
+	cur = stack;
+	while (cur)
 	{
-		ft_parse_int(argv[i], &nb_i);
-		j = i + 1;
-		while (j < argc)
-		{
-			ft_parse_int(argv[j], &nb_j);
-			if (nb_i == nb_j)
-				return (1);
-			j++;
-		}
-		i++;
+		if (cur->value == value)
+			return (0);
+		cur = cur->next;
 	}
-	return (0);
+	return (1);
 }

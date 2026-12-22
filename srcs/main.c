@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:23:01 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/18 18:29:20 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:29:27 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,18 @@
 
 int	main(int argc, char **argv)
 {
-	int	i;
-	int	nb;
+	int		i;
+	t_node	*a;
 
 	if (argc < 2)
 		return (0);
+	a = NULL;
 	i = 1;
 	while (i < argc)
 	{
-		if (!ft_parse_int(argv[i], &nb))
-			ft_error();
+		ft_add_value(&a, argv[i]);
 		i++;
 	}
-	if (ft_duplicate(argc, argv))
-		ft_error();
+	ft_stack_free(&a);
 	return (0);
 }

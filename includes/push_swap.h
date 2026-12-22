@@ -6,7 +6,7 @@
 /*   By: julbarri </var/spool/mail/julbarri>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:00:34 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/22 14:23:24 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:20:55 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,9 @@ typedef struct s_node
 /* PARSING */
 
 int					ft_parse_int(char *str, int *nb);
-void				ft_error(void);
-int					ft_duplicate(int argc, char **argv);
+void				ft_add_value(t_node **a, char *str);
+void				ft_error(t_node **a);
+int					ft_isunique(t_node *stack, int value);
 t_node				*ft_node_new(int value);
 void				ft_node_add_back(t_node **stack, t_node *new);
 void				ft_stack_free(t_node **stack);
