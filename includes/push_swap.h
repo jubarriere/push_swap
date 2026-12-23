@@ -3,20 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/22 16:29:33 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/22 16:40:17 by julbarri         ###   ########.fr       */
+/*   Created: 2026/12/19 15:31:05 by alapraha          #+#    #+#             */
+/*   Updated: 2026/12/23 13:29:57 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# define SA 0
+# define SB 1
+# define SS 2
+# define PA 3
+# define PB 4
+# define RA 5
+# define RB 6
+# define RR 7
+# define RRA 8
+# define RRB 9
+# define RRR 10
+
 /* INCLUDES */
 
 # include "libft.h"
-# include <limits.h>
 
 /* STRUCT */
 
@@ -26,8 +37,22 @@ typedef struct s_node
 	int				rank;
 	struct s_node	*next;
 }					t_node;
+typedef struct s_data
+{
+	t_node			*a;
+	t_node			*b;
+	int				count[11];
+	int				cost_a;
+	int				cost_b;
+}					t_data;
 
 /* UTILS */
+
+int					ft_stack_size(t_node *stack);
+int					ft_is_sorted(t_node *stack);
+t_node				*ft_find_min(t_node *stack);
+t_node				*ft_find_max(t_node *stack);
+void				ft_assign_ranks(t_node *stack);
 
 /* PARSING */
 
@@ -40,6 +65,17 @@ void				ft_node_add_back(t_node **stack, t_node *new);
 void				ft_stack_free(t_node **stack);
 
 /* OPERATIONS */
+void				sa(t_data *data);
+void				sb(t_data *data);
+void				ss(t_data *data);
+void				ra(t_data *data);
+void				rb(t_data *data);
+void				rr(t_data *data);
+void				rra(t_data *data);
+void				rrb(t_data *data);
+void				rrr(t_data *data);
+void				pa(t_data *data);
+void				pb(t_data *data);
 
 /* SORTING */
 
