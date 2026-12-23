@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:15:08 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/23 13:55:40 by juliebarriere    ###   ########.fr       */
+/*   Updated: 2026/12/23 14:09:26 by juliebarriere    ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,5 +19,8 @@ void	ft_sort_three(t_data *data)
 	max = ft_find_max(data->a);
 	if (data->a->value == max->value)
 		ra(data);
+	else if (max == data->a->next)
+		rra(data);
+	if (data->a->value > data->a->next->value)
+		sa(data);
 }
-

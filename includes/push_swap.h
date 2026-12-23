@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:31:05 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/23 13:29:57 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:56:35 by juliebarriere    ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@
 /* INCLUDES */
 
 # include "libft.h"
+# include <limits.h>
 
 /* STRUCT */
 
@@ -65,6 +66,7 @@ void				ft_node_add_back(t_node **stack, t_node *new);
 void				ft_stack_free(t_node **stack);
 
 /* OPERATIONS */
+
 void				sa(t_data *data);
 void				sb(t_data *data);
 void				ss(t_data *data);
@@ -78,6 +80,8 @@ void				pa(t_data *data);
 void				pb(t_data *data);
 
 /* SORTING */
+
+void				ft_sort_three(t_data *data);
 
 /* BENCH */
 
