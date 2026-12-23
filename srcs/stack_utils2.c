@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 21:54:43 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/23 21:56:04 by juliebarriere    ###   ########.fr       */
+/*   Updated: 2026/12/23 22:48:02 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,8 @@ int	ft_get_pos(t_node *stack, t_node *target)
 
 int	ft_rot_cost(int pos, int size)
 {
-
+	if (pos <= size / 2)
+		return (pos);
+	else
+		return (pos - size);
 }
