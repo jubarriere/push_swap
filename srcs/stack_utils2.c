@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 21:54:43 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/23 22:48:02 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/24 00:18:18 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,4 +31,11 @@ int	ft_rot_cost(int pos, int size)
 		return (pos);
 	else
 		return (pos - size);
+}
+
+long	ft_abs(int n)
+{
+	if (n < 0)
+		return (-(long)n);
+	return (n);
 }
