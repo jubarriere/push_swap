@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:31:05 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/23 14:56:35 by juliebarriere    ###   ########.fr       */
+/*   Updated: 2026/12/23 21:59:03 by juliebarriere    ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,8 @@ int					ft_is_sorted(t_node *stack);
 t_node				*ft_find_min(t_node *stack);
 t_node				*ft_find_max(t_node *stack);
 void				ft_assign_ranks(t_node *stack);
+int					ft_get_pos(t_node *stack, t_node *target);
+int					ft_rot_cost(int pos, int size);
 
 /* PARSING */
 

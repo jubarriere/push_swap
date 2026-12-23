@@ -1,0 +1,31 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack_utils2.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/23 21:54:43 by julbarri          #+#    #+#             */
+/*   Updated: 2026/12/23 21:56:04 by juliebarriere    ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+int	ft_get_pos(t_node *stack, t_node *target)
+{
+	int	pos;
+
+	pos = 0;
+	while (stack && stack != target)
+	{
+		stack = stack->next;
+		pos++;
+	}
+	return (pos);
+}
+
+int	ft_rot_cost(int pos, int size)
+{
+
+}
