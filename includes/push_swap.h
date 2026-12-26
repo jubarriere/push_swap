@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:31:05 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/26 18:13:41 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/26 18:58:17 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,7 @@ int					ft_get_pos(t_node *stack, t_node *target);
 int					ft_rot_cost(int pos, int size);
 long				ft_abs(int n);
 int					ft_total_cost(int cost_a, int cost_b);
+int					ft_node_cost(t_node *a, t_node *b, t_node *node);
 
 /* PARSING */
 
@@ -68,7 +69,6 @@ int					ft_isunique(t_node *stack, int value);
 t_node				*ft_node_new(int value);
 void				ft_node_add_back(t_node **stack, t_node *new);
 void				ft_stack_free(t_node **stack);
-int					ft_node_cost(t_node *a, t_node *b, t_node *node);
 
 /* OPERATIONS */
 
@@ -88,6 +88,7 @@ void				pb(t_data *data);
 
 void				ft_sort_three(t_data *data);
 t_node				*ft_find_target(t_node *a, int value_b);
+t_node				*ft_cheapest(t_node *a, t_node *b);
 
 /* BENCH */
 
