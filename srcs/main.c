@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:23:01 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/23 14:47:51 by juliebarriere    ###   ########.fr       */
+/*   Updated: 2026/12/26 21:46:22 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,7 @@ int	main(int argc, char **argv)
 		ft_add_value(&data.a, argv[i]);
 		i++;
 	}
-	if (ft_stack_size(data.a) == 3)
-		ft_sort_three(&data);
+	ft_sort_simple(&data);
 	ft_stack_free(&data.a);
 	return (0);
 }

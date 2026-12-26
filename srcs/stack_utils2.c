@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 21:54:43 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/26 19:00:35 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/26 21:20:51 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,16 +53,14 @@ int	ft_total_cost(int cost_a, int cost_b)
 		return (ft_abs(cost_a) + ft_abs(cost_b));
 }
 
-int	ft_node_cost(t_node *a, t_node *b, t_node *node)
+int	ft_node_cost(t_node *a, t_node *b, t_node *node_b)
 {
 	t_node	*target_a;
-	t_node	*target_b;
 	int		cost_a;
 	int		cost_b;
 
-	target_a = ft_find_target(a, node->value);
+	target_a = ft_find_target_a(a, node_b->value);
 	cost_a = ft_rot_cost(ft_get_pos(a, target_a), ft_stack_size(a));
-	target_b = ft_find_target(b, node->value);
-	cost_b = ft_rot_cost(ft_get_pos(b, target_b), ft_stack_size(b));
+	cost_b = ft_rot_cost(ft_get_pos(b, node_b), ft_stack_size(b));
 	return (ft_total_cost(cost_a, cost_b));
 }

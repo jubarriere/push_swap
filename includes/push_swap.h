@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:31:05 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/26 18:58:17 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/26 21:45:01 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@
 # define RRR 10
 
 /* INCLUDES */
-
 # include "libft.h"
 # include <limits.h>
 
@@ -65,7 +64,7 @@ int					ft_node_cost(t_node *a, t_node *b, t_node *node);
 int					ft_parse_int(char *str, int *nb);
 void				ft_add_value(t_node **a, char *str);
 void				ft_error(t_node **a);
-int					ft_isunique(t_node *stack, int value);
+int					ft_is_unique(t_node *stack, int value);
 t_node				*ft_node_new(int value);
 void				ft_node_add_back(t_node **stack, t_node *new);
 void				ft_stack_free(t_node **stack);
@@ -87,8 +86,11 @@ void				pb(t_data *data);
 /* SORTING */
 
 void				ft_sort_three(t_data *data);
-t_node				*ft_find_target(t_node *a, int value_b);
-t_node				*ft_cheapest(t_node *a, t_node *b);
+t_node				*ft_find_target_a(t_node *a, int value_b);
+t_node				*ft_cheapest_b(t_node *a, t_node *b);
+void				ft_move(t_data *data, int cost_a, int cost_b);
+void				ft_move_rest(t_data *data, int cost_a, int cost_b);
+void				ft_sort_simple(t_data *data);
 
 /* BENCH */
 
