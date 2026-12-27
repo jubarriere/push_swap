@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 19:18:51 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/27 20:08:13 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/27 21:05:51 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,4 +66,33 @@ int	ft_total_ops(t_data *data)
 		i++;
 	}
 	return (total);
+}
+
+void	ft_print_op(char *name, int count)
+{
+	ft_putchar_fd(' ', 2);
+	ft_putstr_fd(name, 2);
+	ft_putstr_fd(": ", 2);
+	ft_putnbr_fd(count, 2);
+}
+
+void	ft_print_bench(t_data *data, float disorder)
+{
+	int			i;
+	char *const	names[11] = {"sa", "sb", "ss", "pa", "pb", "ra", "rb", "rr",
+		"rra", "rrb", "rrr"};
+
+	ft_print_disorder(disorder);
+	ft_putstr_fd("[bench] total_ops: ", 2);
+	ft_putnbr_fd(ft_total_ops(data), 2);
+	ft_putstr_fd("\n[bench]", 2);
+	i = 0;
+	while (i <= 10)
+	{
+		if (i == RA)
+			ft_putstr_fd("\n[bench]", 2);
+		ft_print_op(names[i], data->count[i]);
+		i++;
+	}
+	ft_putchar_fd('\n', 2);
 }
