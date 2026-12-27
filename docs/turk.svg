@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 672" width="920" height="672" role="img" aria-labelledby="t d">
+<title id="t">Turk algorithm</title><desc id="d">1: push to b until 3 numbers are left in a, then sort them. 2: choose the cheapest number of b, rotate both stacks, and push it onto its target, until b is empty. 3: rotate a until the minimum is on top. Example with 3 0 2 5 1 4 under each step.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6478"/></marker></defs>
+<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1d2433;text-anchor:middle}.t{font-size:18px;font-weight:700}.n{font-size:16px;font-weight:600}.s{font-size:13.5px;fill:#5b6478}.f{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;font-weight:600}.p{fill:none;stroke:#5b6478;stroke-width:1.8}</style>
+<rect width="920" height="672" rx="14" fill="#f6f7fa"/>
+<rect x="16" y="16" width="236" height="640" rx="12" fill="#eaedf4"/>
+<rect x="264" y="16" width="392" height="640" rx="12" fill="#eaedf4"/>
+<rect x="668" y="16" width="236" height="640" rx="12" fill="#eaedf4"/>
+<text class="n" x="134" y="46" >1. Prepare</text>
+<text class="n" x="460" y="46" >2. Insert, until <tspan style="fill:#1f7a48;font-weight:600">stack b</tspan> is empty</text>
+<text class="n" x="786" y="46" >3. Finish</text>
+<rect x="32" y="84" width="204" height="96" rx="8" fill="#fff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="n" x="134" y="110" >Push to <tspan style="fill:#1f7a48;font-weight:600">stack b</tspan></text>
+<text class="s" x="134" y="136" style="fill:#1d2433;font-size:15px">push b (pb)</text>
+<text class="s" x="134" y="160" >until <tspan style="fill:#3451b8;font-weight:600">stack a</tspan> has 3 left</text>
+<path class="p" d="M134 180V206" marker-end="url(#a)"/>
+<rect x="32.0" y="208" width="204" height="54" rx="8" fill="#ffffff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="n" x="134" y="232.0" >Sort <tspan style="fill:#3451b8;font-weight:600">stack a</tspan></text>
+<text class="s" x="134" y="251.0" >3 numbers, ft_sort_three</text>
+<rect x="290.0" y="84" width="340" height="54" rx="8" fill="#fff3d6" stroke="#d9a520" stroke-width="1.6"/>
+<text class="n" x="460" y="108.0" >Choose the cheapest number of <tspan style="fill:#1f7a48;font-weight:600">stack b</tspan></text>
+<text class="s" x="460" y="127.0" >ft_cheapest_b</text>
+<path class="p" d="M390 138V170H366V206" marker-end="url(#a)"/>
+<rect x="280" y="208" width="172" height="96" rx="8" fill="#fff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="n" x="366" y="234" >cheapest in <tspan style="fill:#1f7a48;font-weight:600">stack b</tspan></text>
+<text class="s" x="366" y="260" style="fill:#1d2433;font-size:15px">rotate b</text>
+<text class="s" x="366" y="284" >to the top</text>
+<path class="p" d="M366 304V332" marker-end="url(#a)"/>
+<path class="p" d="M530 138V170H554V206" marker-end="url(#a)"/>
+<rect x="468" y="208" width="172" height="96" rx="8" fill="#fff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="n" x="554" y="234" >target in <tspan style="fill:#3451b8;font-weight:600">stack a</tspan></text>
+<text class="s" x="554" y="260" style="fill:#1d2433;font-size:15px">rotate a</text>
+<text class="s" x="554" y="284" >to the top</text>
+<path class="p" d="M554 304V332" marker-end="url(#a)"/>
+<rect x="290.0" y="334" width="340" height="54" rx="8" fill="#ffffff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="n" x="460" y="358.0" >Push the cheapest of <tspan style="fill:#1f7a48;font-weight:600">stack b</tspan> to <tspan style="fill:#3451b8;font-weight:600">stack a</tspan></text>
+<text class="s" x="460" y="377.0" >push a (pa), on top of the target</text>
+<rect x="684.0" y="84" width="204" height="54" rx="8" fill="#ffffff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="n" x="786" y="108.0" >Find the minimum</text>
+<text class="s" x="786" y="127.0" >of <tspan style="fill:#3451b8;font-weight:600">stack a</tspan>, ft_find_min</text>
+<path class="p" d="M786 138V206" marker-end="url(#a)"/>
+<rect x="684.0" y="208" width="204" height="54" rx="8" fill="#ffffff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="n" x="786" y="232.0" >Rotate <tspan style="fill:#3451b8;font-weight:600">stack a</tspan></text>
+<text class="s" x="786" y="251.0" >until the minimum is on top</text>
+<path d="M32 408H236" stroke="#cfd5e1" stroke-width="1.5"/>
+<path d="M280 408H640" stroke="#cfd5e1" stroke-width="1.5"/>
+<path d="M684 408H888" stroke="#cfd5e1" stroke-width="1.5"/>
+<text class="s" x="58" y="448" >start</text>
+<text class="s" x="188" y="448" >3 left, sorted</text>
+<rect x="38" y="464" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="58.0" y="482.5">3</text>
+<rect x="38" y="490" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="58.0" y="508.5">0</text>
+<rect x="38" y="516" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="58.0" y="534.5">2</text>
+<rect x="38" y="542" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="58.0" y="560.5">5</text>
+<rect x="38" y="568" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="58.0" y="586.5">1</text>
+<rect x="38" y="594" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="58.0" y="612.5">4</text>
+<path d="M34 621H82" stroke="#4a68c9" stroke-width="2.5"/>
+<text class="s" x="58" y="639" style="font-size:12px"><tspan style="fill:#3451b8;font-weight:600">stack a</tspan></text>
+<path class="p" d="M88 581H124" marker-end="url(#a)"/>
+<rect x="136" y="542" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="156.0" y="560.5">1</text>
+<rect x="136" y="568" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="156.0" y="586.5">4</text>
+<rect x="136" y="594" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="156.0" y="612.5">5</text>
+<path d="M132 621H180" stroke="#4a68c9" stroke-width="2.5"/>
+<text class="s" x="156" y="639" style="font-size:12px"><tspan style="fill:#3451b8;font-weight:600">stack a</tspan></text>
+<rect x="194" y="542" width="40" height="26" fill="#dcf3e4" stroke="#2f9159" stroke-width="1.6"/><text class="n" x="214.0" y="560.5">2</text>
+<rect x="194" y="568" width="40" height="26" fill="#dcf3e4" stroke="#2f9159" stroke-width="1.6"/><text class="n" x="214.0" y="586.5">0</text>
+<rect x="194" y="594" width="40" height="26" fill="#dcf3e4" stroke="#2f9159" stroke-width="1.6"/><text class="n" x="214.0" y="612.5">3</text>
+<path d="M190 621H238" stroke="#2f9159" stroke-width="2.5"/>
+<text class="s" x="214" y="639" style="font-size:12px"><tspan style="fill:#1f7a48;font-weight:600">stack b</tspan></text>
+<text class="s" x="362" y="448" >cheapest: 2, target: 4</text>
+<text class="s" x="568" y="448" >2 is on top of 4</text>
+<rect x="308" y="542" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="328.0" y="560.5">1</text>
+<rect x="308" y="568" width="40" height="26" fill="#f0e4fb" stroke="#8a4fc0" stroke-width="1.6"/><text class="n" x="328.0" y="586.5">4</text>
+<rect x="308" y="594" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="328.0" y="612.5">5</text>
+<path d="M304 621H352" stroke="#4a68c9" stroke-width="2.5"/>
+<text class="s" x="328" y="639" style="font-size:12px"><tspan style="fill:#3451b8;font-weight:600">stack a</tspan></text>
+<rect x="376" y="542" width="40" height="26" fill="#ffe6a3" stroke="#d9a520" stroke-width="1.6"/><text class="n" x="396.0" y="560.5">2</text>
+<rect x="376" y="568" width="40" height="26" fill="#dcf3e4" stroke="#2f9159" stroke-width="1.6"/><text class="n" x="396.0" y="586.5">0</text>
+<rect x="376" y="594" width="40" height="26" fill="#dcf3e4" stroke="#2f9159" stroke-width="1.6"/><text class="n" x="396.0" y="612.5">3</text>
+<path d="M372 621H420" stroke="#2f9159" stroke-width="2.5"/>
+<text class="s" x="396" y="639" style="font-size:12px"><tspan style="fill:#1f7a48;font-weight:600">stack b</tspan></text>
+<path class="p" d="M432 581H492" marker-end="url(#a)"/>
+<rect x="514" y="516" width="40" height="26" fill="#ffe6a3" stroke="#d9a520" stroke-width="1.6"/><text class="n" x="534.0" y="534.5">2</text>
+<rect x="514" y="542" width="40" height="26" fill="#f0e4fb" stroke="#8a4fc0" stroke-width="1.6"/><text class="n" x="534.0" y="560.5">4</text>
+<rect x="514" y="568" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="534.0" y="586.5">5</text>
+<rect x="514" y="594" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="534.0" y="612.5">1</text>
+<path d="M510 621H558" stroke="#4a68c9" stroke-width="2.5"/>
+<text class="s" x="534" y="639" style="font-size:12px"><tspan style="fill:#3451b8;font-weight:600">stack a</tspan></text>
+<rect x="582" y="568" width="40" height="26" fill="#dcf3e4" stroke="#2f9159" stroke-width="1.6"/><text class="n" x="602.0" y="586.5">0</text>
+<rect x="582" y="594" width="40" height="26" fill="#dcf3e4" stroke="#2f9159" stroke-width="1.6"/><text class="n" x="602.0" y="612.5">3</text>
+<path d="M578 621H626" stroke="#2f9159" stroke-width="2.5"/>
+<text class="s" x="602" y="639" style="font-size:12px"><tspan style="fill:#1f7a48;font-weight:600">stack b</tspan></text>
+<text class="s" x="724" y="448" >0 is not on top</text>
+<text class="s" x="850" y="448" >sorted</text>
+<rect x="702" y="464" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="722.0" y="482.5">3</text>
+<rect x="702" y="490" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="722.0" y="508.5">4</text>
+<rect x="702" y="516" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="722.0" y="534.5">5</text>
+<rect x="702" y="542" width="40" height="26" fill="#ffe6a3" stroke="#d9a520" stroke-width="1.6"/><text class="n" x="722.0" y="560.5">0</text>
+<rect x="702" y="568" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="722.0" y="586.5">1</text>
+<rect x="702" y="594" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="722.0" y="612.5">2</text>
+<path d="M698 621H746" stroke="#4a68c9" stroke-width="2.5"/>
+<text class="s" x="722" y="639" style="font-size:12px"><tspan style="fill:#3451b8;font-weight:600">stack a</tspan></text>
+<path class="p" d="M752 555H814" marker-end="url(#a)"/>
+<rect x="830" y="464" width="40" height="26" fill="#ffe6a3" stroke="#d9a520" stroke-width="1.6"/><text class="n" x="850.0" y="482.5">0</text>
+<rect x="830" y="490" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="850.0" y="508.5">1</text>
+<rect x="830" y="516" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="850.0" y="534.5">2</text>
+<rect x="830" y="542" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="850.0" y="560.5">3</text>
+<rect x="830" y="568" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="850.0" y="586.5">4</text>
+<rect x="830" y="594" width="40" height="26" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/><text class="n" x="850.0" y="612.5">5</text>
+<path d="M826 621H874" stroke="#4a68c9" stroke-width="2.5"/>
+<text class="s" x="850" y="639" style="font-size:12px"><tspan style="fill:#3451b8;font-weight:600">stack a</tspan></text>
+</svg>
