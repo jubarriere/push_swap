@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:23:01 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/27 16:01:33 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/27 17:33:35 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,15 +15,18 @@
 int	main(int argc, char **argv)
 {
 	int		i;
+	int		bench;
 	t_data	data;
 
 	if (argc < 2)
 		return (0);
+	bench = 0;
 	ft_bzero(&data, sizeof(t_data));
 	i = 1;
 	while (i < argc)
 	{
-		ft_add_value(&data.a, argv[i]);
+		if (ft_parse_flags(&bench, argv[i]) == 0)
+			ft_add_value(&data.a, argv[i]);
 		i++;
 	}
 	ft_sort_simple(&data);

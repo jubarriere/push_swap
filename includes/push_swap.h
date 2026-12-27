@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:31:05 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/26 21:45:01 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/27 17:34:56 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,7 @@ int					ft_is_unique(t_node *stack, int value);
 t_node				*ft_node_new(int value);
 void				ft_node_add_back(t_node **stack, t_node *new);
 void				ft_stack_free(t_node **stack);
+int					ft_parse_flags(int *bench, char *str);
 
 /* OPERATIONS */
 
@@ -93,5 +94,6 @@ void				ft_move_rest(t_data *data, int cost_a, int cost_b);
 void				ft_sort_simple(t_data *data);
 
 /* BENCH */
+
 
 #endif
