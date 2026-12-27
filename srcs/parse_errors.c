@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 18:07:45 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/22 15:31:21 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/26 21:24:08 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	ft_error(t_node **a)
 	exit(1);
 }
 
-int	ft_isunique(t_node *stack, int value)
+int	ft_is_unique(t_node *stack, int value)
 {
 	t_node	*cur;
 

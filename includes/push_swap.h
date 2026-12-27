@@ -26,7 +26,6 @@
 # define RRR 10
 
 /* INCLUDES */
-
 # include "libft.h"
 # include <limits.h>
 
@@ -43,6 +42,8 @@ typedef struct s_data
 	t_node			*a;
 	t_node			*b;
 	int				count[11];
+	int				cost_a;
+	int				cost_b;
 }					t_data;
 
 /* UTILS */
@@ -52,18 +53,24 @@ int					ft_is_sorted(t_node *stack);
 t_node				*ft_find_min(t_node *stack);
 t_node				*ft_find_max(t_node *stack);
 void				ft_assign_ranks(t_node *stack);
+int					ft_get_pos(t_node *stack, t_node *target);
+int					ft_rot_cost(int pos, int size);
+long				ft_abs(int n);
+int					ft_total_cost(int cost_a, int cost_b);
+int					ft_node_cost(t_node *a, t_node *b, t_node *node);
 
 /* PARSING */
 
 int					ft_parse_int(char *str, int *nb);
 void				ft_add_value(t_node **a, char *str);
 void				ft_error(t_node **a);
-int					ft_isunique(t_node *stack, int value);
+int					ft_is_unique(t_node *stack, int value);
 t_node				*ft_node_new(int value);
 void				ft_node_add_back(t_node **stack, t_node *new);
 void				ft_stack_free(t_node **stack);
 
 /* OPERATIONS */
+
 void				sa(t_data *data);
 void				sb(t_data *data);
 void				ss(t_data *data);
@@ -79,6 +86,12 @@ void				pb(t_data *data);
 /* SORTING */
 void				ft_sort_medium(t_data *data);
 
+void				ft_sort_three(t_data *data);
+t_node				*ft_find_target_a(t_node *a, int value_b);
+t_node				*ft_cheapest_b(t_node *a, t_node *b);
+void				ft_move(t_data *data, int cost_a, int cost_b);
+void				ft_move_rest(t_data *data, int cost_a, int cost_b);
+void				ft_sort_simple(t_data *data);
 void				ft_sort_complex(t_data *data);
 
 /* BENCH */

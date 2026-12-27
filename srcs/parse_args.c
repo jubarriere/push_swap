@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 14:22:54 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/22 15:42:53 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/26 21:47:38 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	ft_add_value(t_node **a, char *str)
 
 	if (!ft_parse_int(str, &value))
 		ft_error(a);
-	if (!ft_isunique(*a, value))
+	if (!ft_is_unique(*a, value))
 		ft_error(a);
 	new = ft_node_new(value);
 	if (!new)
