@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:23:01 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/27 19:13:18 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/27 21:15:54 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ int	main(int argc, char **argv)
 {
 	int		i;
 	int		bench;
+	float	disorder;
 	t_data	data;
 
 	if (argc < 2)
@@ -29,7 +30,10 @@ int	main(int argc, char **argv)
 			ft_add_value(&data.a, argv[i]);
 		i++;
 	}
+	disorder = ft_disorder(data.a);
 	ft_sort_simple(&data);
+	if (bench == 1)
+		ft_print_bench(&data, disorder);
 	ft_stack_free(&data.a);
 	return (0);
 }
