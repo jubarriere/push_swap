@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:31:05 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/26 21:45:01 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/27 17:30:15 by alapraha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ t_node				*ft_cheapest_b(t_node *a, t_node *b);
 void				ft_move(t_data *data, int cost_a, int cost_b);
 void				ft_move_rest(t_data *data, int cost_a, int cost_b);
 void				ft_sort_simple(t_data *data);
+void				ft_sort_complex(t_data *data);
 
 /* BENCH */
 
