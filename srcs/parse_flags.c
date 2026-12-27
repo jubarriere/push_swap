@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 17:35:13 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/27 17:45:25 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/27 19:10:12 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,4 +21,31 @@ int	ft_parse_flags(int *bench, char *str)
 	}
 	else
 		return (0);
+}
+
+float	ft_disorder(t_node *a)
+{
+	t_node	*cur;
+	t_node	*next;
+	int		total;
+	int		bad;
+
+	bad = 0;
+	total = 0;
+	cur = a;
+	while (cur)
+	{
+		next = cur->next;
+		while (next)
+		{
+			if (cur->value > next->value)
+				bad++;
+			total++;
+			next = next->next;
+		}
+		cur = cur->next;
+	}
+	if (total == 0)
+		return (0);
+	return ((float)bad / total);
 }
