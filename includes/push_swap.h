@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:31:05 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/27 19:11:18 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/27 19:51:55 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,5 +96,6 @@ void				ft_sort_simple(t_data *data);
 /* BENCH */
 
 float				ft_disorder(t_node *a);
+int					ft_total_ops(t_data *data);
 
 #endif
