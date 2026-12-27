@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:23:01 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/26 21:46:22 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/27 16:01:33 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	main(int argc, char **argv)
 
 	if (argc < 2)
 		return (0);
-	ft_bzero(&data.a, sizeof(t_data));
+	ft_bzero(&data, sizeof(t_data));
 	i = 1;
 	while (i < argc)
 	{
