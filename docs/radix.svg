@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 760" width="940" height="760" role="img" aria-labelledby="t d">
+<title id="t">Radix sort</title>
+<desc id="d">1: tag numbers with positive ranks 0 to n - 1 and count max_bits. 2: for each bit from right to left, push 0 bits to stack b (pb), rotate 1 bits in stack a (ra), then push stack b back onto stack a (pa). 3: visual example with 100, -10, 42, 5 (ranks 3, 0, 2, 1).</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0 0L10 5L0 10z" fill="#5b6478"/>
+  </marker>
+</defs>
+<style>
+  text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1d2433;text-anchor:middle}
+  .t{font-size:18px;font-weight:700}
+  .n{font-size:15.5px;font-weight:600}
+  .c{font-size:14.5px;font-weight:600}
+  .s{font-size:13px;fill:#5b6478}
+  .sm{font-size:12px;fill:#5b6478}
+  .f{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;font-weight:600}
+  .b{fill:#b45309;font-weight:700}
+  .pa{fill:#3451b8;font-weight:600}
+  .pb{fill:#1f7a48;font-weight:600}
+  .p{fill:none;stroke:#5b6478;stroke-width:1.8}
+</style>
+
+<!-- Background -->
+<rect width="940" height="760" rx="14" fill="#f6f7fa"/>
+
+<!-- ==================== PANEL 1: PREPARE ==================== -->
+<rect x="16" y="16" width="268" height="378" rx="12" fill="#eaedf4"/>
+<text class="n" x="150" y="44">1. Prepare</text>
+
+<rect x="32" y="60" width="236" height="54" rx="8" fill="#fff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="n" x="150" y="83">Tag numbers with ranks</text>
+<text class="s" x="150" y="102">0 to n - 1 (no negatives)</text>
+
+<rect x="32" y="126" width="236" height="54" rx="8" fill="#fff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="n" x="150" y="149">Count max_bits</text>
+<text class="s" x="150" y="168">max rank = 3 (11) → 2 passes</text>
+
+<path d="M32 198H268" stroke="#cfd5e1" stroke-width="1.5"/>
+<text class="s" x="150" y="222">Example: 100, -10, 42, 5</text>
+
+<!-- Numbers stack -->
+<rect x="46" y="242" width="58" height="28" fill="#ffe6a3" stroke="#d9a520" stroke-width="1.6"/>
+<text class="c" x="75" y="261">100</text>
+<rect x="46" y="270" width="58" height="28" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="75" y="289">-10</text>
+<rect x="46" y="298" width="58" height="28" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="75" y="317">42</text>
+<rect x="46" y="326" width="58" height="28" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="75" y="345">5</text>
+<path d="M42 355H108" stroke="#4a68c9" stroke-width="2.5"/>
+<text class="sm" x="75" y="373">numbers</text>
+
+<path class="p" d="M114 298H156" marker-end="url(#a)"/>
+
+<!-- Ranks (binary) stack -->
+<rect x="166" y="242" width="84" height="28" fill="#ffe6a3" stroke="#d9a520" stroke-width="1.6"/>
+<text class="c" x="208" y="261">3 (11)</text>
+<rect x="166" y="270" width="84" height="28" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="208" y="289">0 (00)</text>
+<rect x="166" y="298" width="84" height="28" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="208" y="317">2 (10)</text>
+<rect x="166" y="326" width="84" height="28" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="208" y="345">1 (01)</text>
+<path d="M162 355H254" stroke="#4a68c9" stroke-width="2.5"/>
+<text class="sm" x="208" y="373">ranks (bits)</text>
+
+<!-- ==================== PANEL 2: ONE PASS ==================== -->
+<rect x="296" y="16" width="628" height="378" rx="12" fill="#eaedf4"/>
+<text class="n" x="610" y="44">2. Sort one bit at a time, from right to left (<tspan class="f">bit = 0 .. max_bits - 1</tspan>)</text>
+
+<rect x="374" y="60" width="472" height="56" rx="8" fill="#fff3d6" stroke="#d9a520" stroke-width="1.6"/>
+<text class="n" x="610" y="83">Read current bit of top rank in <tspan class="pa">stack a</tspan></text>
+<text class="s" x="610" y="103"><tspan class="f">(rank &gt;&gt; bit) &amp; 1</tspan>   (repeat <tspan class="f">size_a</tspan> times)</text>
+
+<!-- Left branch: bit == 0 -->
+<path class="p" d="M510 116V138H456V160" marker-end="url(#a)"/>
+<rect x="320" y="162" width="272" height="94" rx="8" fill="#fff" stroke="#2f9159" stroke-width="1.6"/>
+<text class="n" x="456" y="186"><tspan class="pb">bit == 0</tspan></text>
+<text class="c" x="456" y="211">push to b (<tspan class="f">pb</tspan>)</text>
+<text class="sm" x="456" y="236">smaller (<tspan class="f">0 &lt; 1</tspan>): put aside in <tspan class="pb">stack b</tspan></text>
+
+<!-- Right branch: bit == 1 -->
+<path class="p" d="M710 116V138H764V160" marker-end="url(#a)"/>
+<rect x="628" y="162" width="272" height="94" rx="8" fill="#fff" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="n" x="764" y="186"><tspan class="pa">bit == 1</tspan></text>
+<text class="c" x="764" y="211">rotate a (<tspan class="f">ra</tspan>)</text>
+<text class="sm" x="764" y="236">larger (<tspan class="f">1 &gt; 0</tspan>): kept below in <tspan class="pa">stack a</tspan></text>
+
+<!-- Merge into pa box -->
+<path class="p" d="M456 256V276H610V296" marker-end="url(#a)"/>
+<path class="p" d="M764 256V276H610"/>
+
+<rect x="336" y="298" width="548" height="80" rx="8" fill="#fff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="n" x="610" y="322">Empty <tspan class="pb">stack b</tspan> back onto <tspan class="pa">stack a</tspan> (<tspan class="f">pa</tspan>)</text>
+<text class="s" x="610" y="344" style="fill:#1d2433">Putting <tspan class="f">0</tspan>s in <tspan class="pb">b</tspan> and <tspan class="f">1</tspan>s in <tspan class="pa">a</tspan> lets <tspan class="f">pa</tspan> place all <tspan class="f">0</tspan>s on top of all <tspan class="f">1</tspan>s</text>
+<text class="sm" x="610" y="365"><tspan class="f">pb</tspan> + <tspan class="f">pa</tspan> reverses the <tspan class="f">0</tspan>s twice, so they keep their previous order</text>
+
+<!-- ==================== PANEL 3: VISUAL TRACE ==================== -->
+<rect x="16" y="408" width="908" height="336" rx="12" fill="#eaedf4"/>
+<text class="n" x="470" y="438">3. Step-by-step on ranks <tspan class="f">3, 0, 2, 1</tspan> (highlighted digit = tested bit)</text>
+
+<!-- Pass headers -->
+<rect x="134" y="452" width="290" height="24" rx="6" fill="#fff" stroke="#cfd5e1" stroke-width="1.2"/>
+<text class="sm" x="279" y="468" style="fill:#1d2433;font-weight:600">Pass 1 — <tspan class="b">bit 0</tspan> (right digit)</text>
+
+<rect x="516" y="452" width="290" height="24" rx="6" fill="#fff" stroke="#cfd5e1" stroke-width="1.2"/>
+<text class="sm" x="661" y="468" style="fill:#1d2433;font-weight:600">Pass 2 — <tspan class="b">bit 1</tspan> (left digit)</text>
+
+<!-- STEP A: Start (x=40, w=76) -->
+<text class="sm" x="78" y="502">start</text>
+<rect x="40" y="516" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="78" y="536">3 (1<tspan class="b">1</tspan>)</text>
+<rect x="40" y="546" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="78" y="566">0 (0<tspan class="b">0</tspan>)</text>
+<rect x="40" y="576" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="78" y="596">2 (1<tspan class="b">0</tspan>)</text>
+<rect x="40" y="606" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="78" y="626">1 (0<tspan class="b">1</tspan>)</text>
+<path d="M36 637H120" stroke="#4a68c9" stroke-width="2.5"/>
+<text class="sm" x="78" y="655"><tspan class="pa">stack a</tspan></text>
+
+<!-- Arrow A -> B -->
+<path class="p" d="M126 576H188" marker-end="url(#a)"/>
+<text class="sm" x="157" y="566"><tspan class="f">pb / ra</tspan></text>
+
+<!-- STEP B: Split bit 0 (a at x=198, b at x=284, w=76) -->
+<text class="sm" x="279" y="502">split on bit 0</text>
+<rect x="198" y="576" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="236" y="596">3 (1<tspan class="b">1</tspan>)</text>
+<rect x="198" y="606" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="236" y="626">1 (0<tspan class="b">1</tspan>)</text>
+<path d="M194 637H278" stroke="#4a68c9" stroke-width="2.5"/>
+<text class="sm" x="236" y="655"><tspan class="pa">a (bit=1)</tspan></text>
+
+<rect x="284" y="576" width="76" height="30" fill="#dcf3e4" stroke="#2f9159" stroke-width="1.6"/>
+<text class="c" x="322" y="596">2 (1<tspan class="b">0</tspan>)</text>
+<rect x="284" y="606" width="76" height="30" fill="#dcf3e4" stroke="#2f9159" stroke-width="1.6"/>
+<text class="c" x="322" y="626">0 (0<tspan class="b">0</tspan>)</text>
+<path d="M280 637H364" stroke="#2f9159" stroke-width="2.5"/>
+<text class="sm" x="322" y="655"><tspan class="pb">b (bit=0)</tspan></text>
+
+<!-- Arrow B -> C -->
+<path class="p" d="M370 576H422" marker-end="url(#a)"/>
+<text class="sm" x="396" y="566"><tspan class="f">pa</tspan></text>
+
+<!-- STEP C: After Pass 1 / ready for bit 1 (x=432, w=76) -->
+<text class="sm" x="470" y="502">after pass 1</text>
+<rect x="432" y="516" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="470" y="536">0 (<tspan class="b">0</tspan>0)</text>
+<rect x="432" y="546" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="470" y="566">2 (<tspan class="b">1</tspan>0)</text>
+<rect x="432" y="576" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="470" y="596">3 (<tspan class="b">1</tspan>1)</text>
+<rect x="432" y="606" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="470" y="626">1 (<tspan class="b">0</tspan>1)</text>
+<path d="M428 637H512" stroke="#4a68c9" stroke-width="2.5"/>
+<text class="sm" x="470" y="655"><tspan class="pa">stack a</tspan></text>
+
+<!-- Arrow C -> D -->
+<path class="p" d="M518 576H580" marker-end="url(#a)"/>
+<text class="sm" x="549" y="566"><tspan class="f">pb / ra</tspan></text>
+
+<!-- STEP D: Split bit 1 (a at x=590, b at x=676, w=76) -->
+<text class="sm" x="671" y="502">split on bit 1</text>
+<rect x="590" y="576" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="628" y="596">2 (<tspan class="b">1</tspan>0)</text>
+<rect x="590" y="606" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="628" y="626">3 (<tspan class="b">1</tspan>1)</text>
+<path d="M586 637H670" stroke="#4a68c9" stroke-width="2.5"/>
+<text class="sm" x="628" y="655"><tspan class="pa">a (bit=1)</tspan></text>
+
+<rect x="676" y="576" width="76" height="30" fill="#dcf3e4" stroke="#2f9159" stroke-width="1.6"/>
+<text class="c" x="714" y="596">1 (<tspan class="b">0</tspan>1)</text>
+<rect x="676" y="606" width="76" height="30" fill="#dcf3e4" stroke="#2f9159" stroke-width="1.6"/>
+<text class="c" x="714" y="626">0 (<tspan class="b">0</tspan>0)</text>
+<path d="M672 637H756" stroke="#2f9159" stroke-width="2.5"/>
+<text class="sm" x="714" y="655"><tspan class="pb">b (bit=0)</tspan></text>
+
+<!-- Arrow D -> E -->
+<path class="p" d="M762 576H814" marker-end="url(#a)"/>
+<text class="sm" x="788" y="566"><tspan class="f">pa</tspan></text>
+
+<!-- STEP E: Sorted (x=824, w=76) -->
+<text class="sm" x="862" y="502" style="fill:#1f7a48;font-weight:700">sorted!</text>
+<rect x="824" y="516" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="862" y="536">0 (00)</text>
+<rect x="824" y="546" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="862" y="566">1 (01)</text>
+<rect x="824" y="576" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="862" y="596">2 (10)</text>
+<rect x="824" y="606" width="76" height="30" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="c" x="862" y="626">3 (11)</text>
+<path d="M820 637H904" stroke="#4a68c9" stroke-width="2.5"/>
+<text class="sm" x="862" y="655"><tspan class="pa">stack a</tspan></text>
+
+<!-- Bottom takeaway strip -->
+<rect x="36" y="678" width="868" height="48" rx="8" fill="#fff" stroke="#cfd5e1" stroke-width="1.4"/>
+<text class="s" x="470" y="699" style="fill:#1d2433"><tspan style="font-weight:600">Why right to left?</tspan> Pass 2 (left bit) puts all <tspan class="f">0x</tspan> above all <tspan class="f">1x</tspan>.</text>
+<text class="s" x="470" y="718">Because Pass 1 already ordered <tspan class="f">00</tspan> before <tspan class="f">01</tspan> and <tspan class="f">10</tspan> before <tspan class="f">11</tspan>, both halves arrive sorted (<tspan class="f">-10, 5, 42, 100</tspan>).</text>
+</svg>
