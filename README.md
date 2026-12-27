@@ -142,12 +142,6 @@ The maximum is therefore about `n * n / 2`, which grows like **n²**: when the l
 | 100 | 97 | 51 | 4947 |
 | 200 | 197 | 101 | 19897 |
 
-#### Difficulties encountered
-
-- **Final rotation:** the first version stopped at `3 4 5 0 1 2`, which is sorted from its minimum, but does not have it on top.
-- **Target:** only `a` has a target. In `b`, the number brought to the top is the number to insert itself.
-- **Sign of the costs:** `-1` is greater than `-4`, although 4 rotations cost more than 1. Costs are therefore compared by absolute value.
-
 </details>
 
 <a id="chunk"></a>
@@ -235,7 +229,7 @@ All permutations of 1 to 6 numbers were also tested.
 - The `42 Push-swap subject` for the rules, the operations and the expected number of moves;
 - `libft`: our own C library, from the first project of the common core
 - [Big O notation, Wikipedia](https://en.wikipedia.org/wiki/Big_O_notation), Wikipedia for the compexity;
-- [Push Swap: A journey to find most efficient sorting algorithm, A. Yigit Ogun](https://medium.com/@ayogun/push-swap-c1f5d2d41e97), A.Yigit Ogun, for the Turk algorithm;
+- [Push Swap: A journey to find most efficient sorting algorithm, A. Yigit Ogun](https://medium.com/@ayogun/push-swap-c1f5d2d41e97), for the Turk algorithm;
 
 ### AI usage
 
