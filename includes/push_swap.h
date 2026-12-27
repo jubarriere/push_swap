@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:31:05 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/23 10:46:22 by alapraha         ###   ########.fr       */
+/*   Updated: 2026/12/27 17:30:15 by alapraha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,8 @@ void				pb(t_data *data);
 
 /* SORTING */
 void				ft_sort_medium(t_data *data);
+
+void				ft_sort_complex(t_data *data);
 
 /* BENCH */
 
