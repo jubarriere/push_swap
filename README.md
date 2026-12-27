@@ -171,9 +171,6 @@ The limits depend on `pushed`, the count of numbers already pushed. They move up
 
 The largest numbers are pushed last, so they stay near the top or the bottom of `b`, where they are quick to reach.
 
-#### Example
-
-`90 12 -5 30 4 56` takes **20 operations**: `ra` `pb` `pb` `rb` `pb` `pb` `rb` `pb` `rb` `pb` `rb` `rrb` `pa` `rrb` `pa` `pa` `pa` `rb` `pa` `pa`.
 
 #### Complexity
 
