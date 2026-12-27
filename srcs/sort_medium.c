@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 17:47:35 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/23 13:19:56 by alapraha         ###   ########.fr       */
+/*   Updated: 2026/12/27 18:31:57 by alapraha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,19 +22,6 @@ static int	ft_sqrt(int size)
 	while (chunk * chunk < size)
 		chunk++;
 	return (chunk);
-}
-
-static int	ft_get_pos(t_node *stack, t_node *target)
-{
-	int	pos;
-
-	pos = 0;
-	while (stack && stack != target)
-	{
-		stack = stack->next;
-		pos++;
-	}
-	return (pos);
 }
 
 static void	push_chunks_to_b(t_data *data, int chunk_size)
