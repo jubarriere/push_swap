@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 17:47:35 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/27 18:31:57 by alapraha         ###   ########.fr       */
+/*   Updated: 2026/12/27 21:27:51 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,6 @@ void	ft_sort_medium(t_data *data)
 	if (!data || !data->a || ft_is_sorted(data->a))
 		return ;
 	size_a = ft_stack_size(data->a);
-	ft_assign_ranks(data->a);
 	chunk_size = ft_sqrt(size_a);
 	push_chunks_to_b(data, chunk_size);
 	push_back_to_a(data);

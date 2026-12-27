@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 14:22:29 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/27 17:34:21 by alapraha         ###   ########.fr       */
+/*   Updated: 2026/12/27 21:27:33 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,6 @@ void	ft_sort_complex(t_data *data)
 
 	if (!data || !data->a || ft_is_sorted(data->a))
 		return ;
-	ft_assign_ranks(data->a);
 	size_a = ft_stack_size(data->a);
 	max_bits = ft_get_max_bits(size_a);
 	bit = 0;
