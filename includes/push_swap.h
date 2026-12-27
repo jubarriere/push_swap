@@ -77,6 +77,7 @@ void				pa(t_data *data);
 void				pb(t_data *data);
 
 /* SORTING */
+void				ft_sort_medium(t_data *data);
 
 void				ft_sort_complex(t_data *data);
 
