@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by julbarri, alapraha.*
+*This activity has been created as part of the 42 curriculum by julbarri, alapraha.*
 
 # push_swap
 
@@ -98,6 +98,7 @@ The program prints `Error` if an argument is not an integer, does not fit in an 
 |---|---|---|---|---|
 | [Simple](#turk) | Turk algorithm | O(n²) | 579 | 5204 |
 | [Medium](#chunk) | Chunk sort | O(n√n) | 586 | 5238 |
+| [Complex](#radix) | Radix sort | O(n log n) | 1084 | 6784 |
 
 Averages measured on 200 random lists of 100 numbers and 60 random lists of 500 numbers. Every result was checked.
 
@@ -150,11 +151,13 @@ The maximum is therefore about `n * n / 2`, which grows like **n²**: when the l
 
 Chunk sort pushes the numbers to `b` in groups of about `√n`, from the smallest to the largest. It then brings them back to `a`, starting with the largest.
 
-1. **Rank the numbers:** the smallest number gets rank `0`, the largest gets `n - 1`.
-2. **Push to `b`, small ranks first:** the top number of `a` is large, medium or small. If it is large, it waits in `a` (`ra`). If it is medium, it goes on top of `b` (`pb`). If it is small, it goes to the bottom of `b` (`pb` `rb`). Repeat until `a` is empty.
-3. **Push back to `a`, largest first:** the maximum of `b` is rotated to the top, then pushed (`pa`). Repeat until `b` is empty.
+1. **Rank the numbers:** `ft_assign_ranks` gives the smallest number rank `0` and the largest `n - 1`, and `ft_sqrt` computes the chunk size (`√n`, rounded up).
+2. **Push to `b`, small ranks first:** `push_chunks_to_b` checks if the top number of `a` is large, medium or small. If it is large, it waits in `a` (`ra`). If it is medium, it goes on top of `b` (`pb`). If it is small, it goes to the bottom of `b` (`pb` `rb`). Repeat until `a` is empty.
+3. **Push back to `a`, largest first:** `push_back_to_a` finds the maximum of `b` (`ft_find_max`), rotates it to the top using the shortest direction (`rb` or `rrb` via `ft_get_pos`), then pushes it (`pa`). Repeat until `b` is empty.
 
 ![Chunk sort: rank the numbers, push them to b with small ranks first, then bring them back to a with the largest first](docs/chunk.svg)
+
+**Why this algorithm:** the medium strategy requires an O(n√n) algorithm. Chunk sort with chunks of size `√n` meets this bound, keeps the biggest ranks close to the ends of `b`, and stays very efficient in practice.
 
 <details>
 <summary><b>More about the chunk sort</b></summary>
@@ -166,7 +169,7 @@ The limits depend on `pushed`, the count of numbers already pushed. They move up
 | Size | Condition | Operations | Result |
 |---|---|---|---|
 | large | `rank > pushed + √n` | `ra` | waits in `a` |
-| medium | `rank <= pushed + √n` | `pb` | goes on top of `b` |
+| medium | `pushed < rank <= pushed + √n` | `pb` | goes on top of `b` |
 | small | `rank <= pushed` | `pb` `rb` | goes to the bottom of `b` |
 
 The largest numbers are pushed last, so they stay near the top or the bottom of `b`, where they are quick to reach.
@@ -178,6 +181,48 @@ The largest numbers are pushed last, so they stay near the top or the bottom of 
 - **Bringing back to `a`:** the maximum of `b` is never further than about `2 * √n` rotations, and there are `n` numbers to bring back: about `n * 2√n` in total.
 
 Both parts grow like **n√n**: when the list is twice as long, the maximum is multiplied by about 3 instead of 4.
+
+</details>
+
+<a id="radix"></a>
+
+## Complex strategy: radix sort, O(n log n)
+
+Radix sort sorts the numbers **one bit at a time**, from right to left, by splitting them into two stacks: `0` goes to `b`, `1` stays in `a`.
+
+1. **Tag each number with a rank:** `ft_assign_ranks` gives each number a rank from `0` to `n - 1`. Sorting the ranks sorts the real numbers, without having to deal with negative or huge values.
+2. **Find how many passes are needed:** the biggest rank is `n - 1`, so every other rank fits in the same number of bits (padded with `0` on the left). `ft_get_max_bits` shifts `n - 1` right until it reaches `0` to count how many bits that takes.
+3. **Sort bit by bit, from right to left:** for each bit from `0` to `max_bits - 1`, `sort_by_bit` checks every element of `a` once (`size_a` times). If that bit is `0`, it pushes the element to `b` (`pb`). If it is `1`, it rotates it to the bottom of `a` (`ra`). Once all `n` elements have been checked, everything in `b` is pushed back on top of `a` (`pa`).
+
+![Radix sort: tag the numbers with ranks, split bit by bit from right to left with pb and ra, then push stack b back onto stack a, with the example 100 -10 42 5](docs/radix.svg)
+
+**Why this algorithm:** the complex strategy requires an O(n log n) algorithm. Binary radix sort only needs two groups (`0` and `1`), which fits our two stacks `a` and `b`, and never needs to jump to the middle of a stack.
+
+<details>
+<summary><b>More about the radix sort</b></summary>
+
+#### Reading one bit (`0` or `1`)
+
+To read the bit at position `bit` of a rank, we use `(rank >> bit) & 1`:
+- `rank >> bit` shifts the bits to the right by `bit` positions (same as dividing by `2` `bit` times), so the bit we want lands at the far right.
+- `& 1` keeps only that rightmost bit (`0` or `1`, same as `% 2` on positive numbers).
+
+| Bit value | Operation | What happens |
+|---|---|---|
+| `0` | `pb` | set aside in `b`, then pushed back on top of `a` with `pa` |
+| `1` | `ra` | stays in `a`, moved to the bottom |
+
+#### Why right to left?
+
+The last pass has the final say on the big split: on the leftmost bit, every number starting with `0` (`00`, `01`) ends up above every number starting with `1` (`10`, `11`).
+If we sorted left to right instead, sorting by the rightmost bit afterwards would mix the big groups back up (`[00, 10, 01, 11]`). By starting from the right, each half is already in order when the leftmost bit does the final split.
+
+#### Complexity
+
+- **Number of passes:** `max_bits`, which is how many times `n - 1` can be divided by `2` (`log₂(n)` rounded up: `7` passes for 100 numbers, `9` passes for 500 numbers).
+- **Cost per pass:** each of the `n` elements takes `1` move (`ra`) or `2` moves (`pb` then `pa`), so at most `2n` operations per pass.
+
+The total grows like **n log n**: doubling the number of elements only adds **1** extra pass. Since every unsorted list of size `n` has the exact same ranks (`0` to `n - 1`), the total is always `1084` for 100 numbers and `6784` for 500 numbers.
 
 </details>
 
@@ -227,6 +272,8 @@ All permutations of 1 to 6 numbers were also tested.
 - `libft`: our own C library, from the first project of the common core
 - [Big O notation, Wikipedia](https://en.wikipedia.org/wiki/Big_O_notation), Wikipedia for the compexity;
 - [Push Swap: A journey to find most efficient sorting algorithm, A. Yigit Ogun](https://medium.com/@ayogun/push-swap-c1f5d2d41e97), for the Turk algorithm;
+- [Push_Swap Tutorial, Leo Fu](https://leofu890806.medium.com/push-swap-tutorial-fa746e6aba1e), for the binary Radix sort algorithm;
+- *C : syntaxe et fondamentaux du langage C*, Peter Prinz (O'Reilly), for C syntax and bitwise operators;
 
 ### AI usage
 
