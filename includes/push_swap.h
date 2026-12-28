@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:31:05 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/28 18:17:22 by alapraha         ###   ########.fr       */
+/*   Updated: 2026/12/28 19:41:56 by alapraha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,13 @@
 # define RRB 9
 # define RRR 10
 
+# define ADAPTIVE 0
+# define SIMPLE 1
+# define MEDIUM 2
+# define COMPLEX 3
+
 /* INCLUDES */
+
 # include "libft.h"
 # include <limits.h>
 
@@ -44,6 +50,7 @@ typedef struct s_data
 	int				count[11];
 	int				cost_a;
 	int				cost_b;
+	int				strategy;
 }					t_data;
 
 /* UTILS */
@@ -68,6 +75,8 @@ int					ft_is_unique(t_node *stack, int value);
 t_node				*ft_node_new(int value);
 void				ft_node_add_back(t_node **stack, t_node *new);
 void				ft_stack_free(t_node **stack);
+int					ft_parse_flags(int *bench, char *str);
+int					ft_parse_strategy(t_data *data, char *str);
 
 /* OPERATIONS */
 
@@ -84,8 +93,8 @@ void				pa(t_data *data);
 void				pb(t_data *data);
 
 /* SORTING */
-void				ft_sort_medium(t_data *data);
 
+void				ft_sort_medium(t_data *data);
 void				ft_sort_three(t_data *data);
 t_node				*ft_find_target_a(t_node *a, int value_b);
 t_node				*ft_cheapest_b(t_node *a, t_node *b);
@@ -96,5 +105,12 @@ void				ft_sort_complex(t_data *data);
 void				ft_sort_adaptive(t_data *data, float disorder);
 
 /* BENCH */
+
+float				ft_disorder(t_node *a);
+int					ft_total_ops(t_data *data);
+void				ft_print_disorder(float disorder);
+void				ft_print_op(char *name, int count);
+void				ft_print_bench(t_data *data, float disorder);
+void				ft_print_strategy(t_data *data, float disorder);
 
 #endif
