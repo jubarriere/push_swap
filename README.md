@@ -42,10 +42,15 @@ make re      # rebuild everything
 
 The Makefile builds our own C library, `libft`, before linking it with the program.
 
-Run the program with a list of integers:
+Run the program with a list of integers (and optional flags):
 
 ```bash
 ./push_swap 3 0 2 5 1 4
+./push_swap --simple 3 0 2 5 1 4
+./push_swap --medium 3 0 2 5 1 4
+./push_swap --complex 3 0 2 5 1 4
+./push_swap --adaptive 3 0 2 5 1 4   # default if no flag is given
+./push_swap --bench 3 0 2 5 1 4
 ```
 
 Count the operations, or verify the result with the checker provided with the subject, which prints `OK` or `KO`:
@@ -53,6 +58,7 @@ Count the operations, or verify the result with the checker provided with the su
 ```bash
 ./push_swap 3 0 2 5 1 4 | wc -l
 ./push_swap 3 0 2 5 1 4 | ./checker_linux 3 0 2 5 1 4
+./push_swap --bench 3 0 2 5 1 4 2> bench.txt | ./checker_linux 3 0 2 5 1 4
 ```
 
 ### Project structure
@@ -71,7 +77,7 @@ push_swap/
     ├── stack_*.c        stack creation and utilities
     ├── op_*.c           the 11 operations
     ├── sort_*.c         sorting strategies
-    └── bench.c          benchmark mode
+    └── bench*.c         benchmark mode
 ```
 
 ## Parsing
@@ -99,6 +105,7 @@ The program prints `Error` if an argument is not an integer, does not fit in an 
 | [Simple](#turk) | Turk algorithm | O(n²) | 579 | 5204 |
 | [Medium](#chunk) | Chunk sort | O(n√n) | 586 | 5238 |
 | [Complex](#radix) | Radix sort | O(n log n) | 1084 | 6784 |
+| [Adaptive](#adaptive) | Disorder-based selector | O(n²) / O(n√n) / O(n log n) | depends on disorder | depends on disorder |
 
 Averages measured on 200 random lists of 100 numbers and 60 random lists of 500 numbers. Every result was checked.
 
@@ -226,6 +233,62 @@ The total grows like **n log n**: doubling the number of elements only adds **1*
 
 </details>
 
+<a id="adaptive"></a>
+
+## Adaptive strategy
+
+The adaptive strategy chooses the best sorting algorithm automatically, depending on how mixed up stack `a` is at the start.
+
+1. **Measure how mixed up `a` is (`ft_disorder`):** before making any moves, `ft_disorder` compares every number with all the numbers after it. It returns `(float)bad / total`: `0` means already sorted, `1` means completely reversed.
+2. **Handle sorted and small lists separately:** if `a` is empty or already sorted, `ft_sort_adaptive` stops right away. If there are **3 numbers or fewer** (`size <= 3`), it calls `ft_sort_three` directly instead of running a full algorithm (at most 2 moves, no matter what `disorder` is).
+3. **Pick the algorithm from `disorder`:**
+   - `disorder < 0.2` (almost sorted) → `ft_sort_simple` (Turk, O(n²))
+   - `0.2 <= disorder < 0.5` (partly mixed) → `ft_sort_medium` (Chunk sort, O(n√n))
+   - `disorder >= 0.5` (very mixed or reversed) → `ft_sort_complex` (Radix sort, O(n log n))
+
+![Adaptive strategy: measure disorder with ft_disorder, then pick ft_sort_three, ft_sort_simple, ft_sort_medium, or ft_sort_complex](docs/adaptive.svg)
+
+**Why these limits:** lists of 3 numbers or fewer are handled separately with `ft_sort_three` so they finish in at most 2 moves without using stack `b`. Above 3 numbers, `0.2` and `0.5` are the three zones given by the subject. When a list is almost sorted (`< 0.2`), Turk needs very few moves. When it is partly mixed (`0.2` to `0.5`), chunk sort stays fast in O(n√n). When at least half of the pairs are in the wrong order (`>= 0.5`), radix sort guarantees O(n log n) no matter how the list starts.
+
+<details>
+<summary><b>More about the adaptive strategy</b></summary>
+
+#### Limits and complexity (time and space)
+
+| Case | Condition | Function called | Time (operations) | Space (memory) |
+|---|---|---|---|---|
+| Already sorted | `ft_is_sorted(a)` | nothing (`return`) | O(1) (0 moves) | O(n) |
+| Small stack | `size <= 3` | `ft_sort_three` | O(1) (at most 2 moves) | O(n) |
+| Low disorder | `disorder < 0.2` | `ft_sort_simple` (Turk) | O(n²) | O(n) |
+| Medium disorder | `0.2 <= disorder < 0.5` | `ft_sort_medium` (Chunk) | O(n√n) | O(n) |
+| High disorder | `disorder >= 0.5` | `ft_sort_complex` (Radix) | O(n log n) | O(n) |
+
+- **Time:** depends on which algorithm is picked (`ft_disorder` only reads the stack and does `0` push_swap moves).
+- **Space:** **O(n)** in every case — we only move the same `n` nodes between `a` and `b`, without creating any new nodes while sorting.
+
+</details>
+
+## Benchmark mode
+
+When `--bench` is used, `push_swap` prints stats on `stderr` (error output) so `stdout` only contains the sorting moves and still works with `checker_linux`.
+
+How it works (`srcs/parse_flags.c`, `srcs/bench.c`, `srcs/bench2.c`, `srcs/main.c`):
+
+- **Reading the flags (`ft_parse_flags`, `ft_parse_strategy`):** recognizes `--bench` and the strategy flags (`--simple`, `--medium`, `--complex`, `--adaptive`). `ft_sort_strategy` in `srcs/main.c` then runs the chosen algorithm (`--adaptive` by default).
+- **Disorder (`ft_disorder`, `ft_print_disorder`):** calculates the starting disorder and prints `[bench] disorder: XX.XX%` on `stderr`.
+- **Strategy (`ft_print_strategy`):** prints the name of the strategy and its complexity (for `--adaptive`, it picks the complexity from `disorder`).
+- **Operation counts (`ft_total_ops`, `ft_print_op`, `ft_print_bench`):** prints `[bench] total_ops` and how many times each of the 11 moves (`sa`..`rrr`) was used on `stderr`.
+
+Example with `./push_swap --bench --adaptive 4 67 3 87 23`:
+
+```text
+[bench] disorder: 40.00%
+[bench] strategy: Adaptive / O(n√n)
+[bench] total_ops: 13
+[bench] sa: 0 sb: 0 ss: 0 pa: 5 pb: 5
+[bench] ra: 0 rb: 2 rr: 0 rra: 0 rrb: 1 rrr: 0
+```
+
 ## Testing
 
 Basic cases and errors:
@@ -263,14 +326,14 @@ All permutations of 1 to 6 numbers were also tested.
 
 | Login | Work |
 |---|---|
-| julbarri | parsing, error handling, stack creation, sort of 3 numbers, simple strategy (Turk) |
-| alapraha | the 11 operations, stack utilities, medium strategy (chunk sort), complex strategy (Radix) |
+| julbarri | parsing, error handling, stack creation, sort of 3 numbers, simple strategy (Turk), disorder metric (`ft_disorder`), benchmark mode & strategy flags |
+| alapraha | the 11 operations, stack utilities, medium strategy (chunk sort), complex strategy (Radix), adaptive strategy (`ft_sort_adaptive`), strategy display (`ft_print_strategy`) and strategy selection in `main.c` |
 
 ## Resources
 
 - The `42 Push-swap subject` for the rules, the operations and the expected number of moves;
 - `libft`: our own C library, from the first project of the common core
-- [Big O notation, Wikipedia](https://en.wikipedia.org/wiki/Big_O_notation), Wikipedia for the compexity;
+- [Big O notation, Wikipedia](https://en.wikipedia.org/wiki/Big_O_notation), Wikipedia for the complexity;
 - [Push Swap: A journey to find most efficient sorting algorithm, A. Yigit Ogun](https://medium.com/@ayogun/push-swap-c1f5d2d41e97), for the Turk algorithm;
 - [Push_Swap Tutorial, Leo Fu](https://leofu890806.medium.com/push-swap-tutorial-fa746e6aba1e), for the binary Radix sort algorithm;
 - *C : syntaxe et fondamentaux du langage C*, Peter Prinz (O'Reilly), for C syntax and bitwise operators;
@@ -278,4 +341,4 @@ All permutations of 1 to 6 numbers were also tested.
 ### AI usage
 
 AI was used to explain some concepts (operations, turk, chunk and radix algorithms, complexity), generate test cases, help with Git and to write this README with its diagrams.
-The library code was written and understood by us.
+The project code was written and understood by us.
