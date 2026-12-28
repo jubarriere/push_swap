@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:31:05 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/27 17:30:15 by alapraha         ###   ########.fr       */
+/*   Updated: 2026/12/28 18:17:22 by alapraha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,7 @@ void				ft_move(t_data *data, int cost_a, int cost_b);
 void				ft_move_rest(t_data *data, int cost_a, int cost_b);
 void				ft_sort_simple(t_data *data);
 void				ft_sort_complex(t_data *data);
+void				ft_sort_adaptive(t_data *data, float disorder);
 
 /* BENCH */
 
