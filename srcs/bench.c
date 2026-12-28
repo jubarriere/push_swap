@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 19:18:51 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/27 21:05:51 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/28 19:07:24 by alapraha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,7 @@ void	ft_print_bench(t_data *data, float disorder)
 		"rra", "rrb", "rrr"};
 
 	ft_print_disorder(disorder);
+	ft_print_strategy(data, disorder);
 	ft_putstr_fd("[bench] total_ops: ", 2);
 	ft_putnbr_fd(ft_total_ops(data), 2);
 	ft_putstr_fd("\n[bench]", 2);

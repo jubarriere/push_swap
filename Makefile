@@ -11,7 +11,7 @@ SRCS = srcs/main.c	\
 	   srcs/op_swap.c srcs/op_push.c srcs/op_rotate.c srcs/op_reverse_rotate.c	\
 	   srcs/sort_small.c srcs/sort_simple.c srcs/sort_medium.c	\
 	   srcs/sort_complex.c srcs/sort_adaptive.c	\
-	   srcs/bench.c
+	   srcs/bench.c srcs/bench2.c
 
 OBJS = $(SRCS:.c=.o)
 

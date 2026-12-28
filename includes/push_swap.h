@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:31:05 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/27 21:59:46 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/28 19:08:52 by alapraha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,5 +110,6 @@ int					ft_total_ops(t_data *data);
 void				ft_print_disorder(float disorder);
 void				ft_print_op(char *name, int count);
 void				ft_print_bench(t_data *data, float disorder);
+void				ft_print_strategy(t_data *data, float disorder);
 
 #endif
