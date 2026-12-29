@@ -1,43 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 720" width="760" height="720" role="img" aria-labelledby="t d">
-<title id="t">Parsing of the arguments</title><desc id="d">Each argument must be a valid integer, absent from the stack and allocated; it is then added at the bottom of stack a. Any failure leads to an error.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 964 280" width="964" height="280" role="img" aria-labelledby="t d">
+<title id="t">Parsing of the arguments</title><desc id="d">Each argument is split on spaces. Each number must be a valid integer, absent from the stack and allocated; it is then added at the bottom of stack a. Any failure leads to an error.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6478"/></marker></defs>
-<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1d2433}.t{font-size:16px;font-weight:600}.f{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;fill:#5b6478}.l{font-size:14px;font-weight:600;fill:#5b6478}.p{fill:none;stroke:#5b6478;stroke-width:1.8;stroke-linejoin:round}</style>
-<rect width="760" height="720" rx="14" fill="#f6f7fa"/>
-<rect x="175.0" y="28" width="150" height="44" rx="22.0" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
-<text class="t" x="250" y="55.5" text-anchor="middle">argv[i]</text>
-<rect x="105.0" y="112" width="290" height="60" rx="8" fill="#fff3d6" stroke="#d9a520" stroke-width="1.6"/>
-<text class="t" x="250" y="138.0" text-anchor="middle">Valid integer?</text><text class="f" x="250" y="158.0" text-anchor="middle">ft_parse_int</text>
-<path class="p" d="M395.0 142H518" marker-end="url(#a)"/>
-<text class="l" x="409.0" y="134" text-anchor="start">no</text>
-<rect x="105.0" y="212" width="290" height="60" rx="8" fill="#fff3d6" stroke="#d9a520" stroke-width="1.6"/>
-<text class="t" x="250" y="238.0" text-anchor="middle">Not in the stack yet?</text><text class="f" x="250" y="258.0" text-anchor="middle">ft_is_unique</text>
-<path class="p" d="M395.0 242H518" marker-end="url(#a)"/>
-<text class="l" x="409.0" y="234" text-anchor="start">no</text>
-<rect x="105.0" y="312" width="290" height="60" rx="8" fill="#fff3d6" stroke="#d9a520" stroke-width="1.6"/>
-<text class="t" x="250" y="338.0" text-anchor="middle">malloc succeeded?</text><text class="f" x="250" y="358.0" text-anchor="middle">ft_node_new</text>
-<path class="p" d="M395.0 342H518" marker-end="url(#a)"/>
-<text class="l" x="409.0" y="334" text-anchor="start">no</text>
-<path class="p" d="M250 72V110" marker-end="url(#a)"/>
-<path class="p" d="M250 172V210" marker-end="url(#a)"/>
-<text class="l" x="262" y="196" text-anchor="start">yes</text>
-<path class="p" d="M250 272V310" marker-end="url(#a)"/>
-<text class="l" x="262" y="296" text-anchor="start">yes</text>
-<path class="p" d="M250 372V410" marker-end="url(#a)"/>
-<text class="l" x="262" y="396" text-anchor="start">yes</text>
-<rect x="105.0" y="412" width="290" height="60" rx="8" fill="#ffffff" stroke="#b9c0ce" stroke-width="1.6"/>
-<text class="t" x="250" y="438.0" text-anchor="middle">Add at the bottom of <tspan style="fill:#3451b8;font-weight:600">stack a</tspan></text><text class="f" x="250" y="458.0" text-anchor="middle">ft_node_add_back</text>
-<path class="p" d="M250 472V510" marker-end="url(#a)"/>
-<rect x="105.0" y="512" width="290" height="52" rx="8" fill="#fff3d6" stroke="#d9a520" stroke-width="1.6"/>
-<text class="t" x="250" y="543.5" text-anchor="middle">Arguments left?</text>
-<path class="p" d="M105.0 538H44V50H173" marker-end="url(#a)"/>
-<text class="l" x="91.0" y="530" text-anchor="end">yes</text>
-<path class="p" d="M250 564V618" marker-end="url(#a)"/>
-<text class="l" x="262" y="596" text-anchor="start">no</text>
-<rect x="140.0" y="620" width="220" height="48" rx="24.0" fill="#dcf3e4" stroke="#2f9159" stroke-width="1.6"/>
-<text class="t" x="250" y="649.5" text-anchor="middle"><tspan style="fill:#3451b8;font-weight:600">Stack a</tspan> is ready</text>
-<rect x="520" y="112" width="204" height="260" rx="8" fill="#fde4e1" stroke="#cf4a3c" stroke-width="1.6"/>
-<text class="t" x="622" y="196" text-anchor="middle">Error</text><text class="f" x="622" y="218" text-anchor="middle">ft_error</text>
-<text x="622" y="254" text-anchor="middle" style="font-size:14px">free the stack</text>
-<text x="622" y="278" text-anchor="middle" style="font-size:14px">print &quot;Error&quot; on stderr</text>
-<text x="622" y="302" text-anchor="middle" style="font-size:14px">exit with status 1</text>
+<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1d2433}.t{font-size:14.5px;font-weight:600}.f{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;fill:#5b6478}.l{font-size:14px;font-weight:600;fill:#5b6478}.p{fill:none;stroke:#5b6478;stroke-width:1.8;stroke-linejoin:round}</style>
+<rect width="964" height="280" rx="14" fill="#f6f7fa"/>
+<rect x="18" y="99" width="78" height="44" rx="22" fill="#e3e9fb" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="t" x="57" y="126" text-anchor="middle">argv[i]</text>
+<path class="p" d="M96 121H118" marker-end="url(#a)"/>
+<rect x="120" y="92" width="136" height="58" rx="8" fill="#fff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="t" x="188.0" y="117" text-anchor="middle">Split on spaces</text>
+<text class="f" x="188.0" y="137" text-anchor="middle">ft_split</text>
+<path class="p" d="M256 121H278" marker-end="url(#a)"/>
+<rect x="280" y="92" width="130" height="58" rx="8" fill="#fff3d6" stroke="#d9a520" stroke-width="1.6"/>
+<text class="t" x="345.0" y="117" text-anchor="middle">Valid integer?</text>
+<text class="f" x="345.0" y="137" text-anchor="middle">ft_parse_int</text>
+<path class="p" d="M410 121H432" marker-end="url(#a)"/>
+<rect x="434" y="92" width="168" height="58" rx="8" fill="#fff3d6" stroke="#d9a520" stroke-width="1.6"/>
+<text class="t" x="518.0" y="117" text-anchor="middle">Not in the stack yet?</text>
+<text class="f" x="518.0" y="137" text-anchor="middle">ft_is_unique</text>
+<path class="p" d="M602 121H624" marker-end="url(#a)"/>
+<rect x="626" y="92" width="150" height="58" rx="8" fill="#fff3d6" stroke="#d9a520" stroke-width="1.6"/>
+<text class="t" x="701.0" y="117" text-anchor="middle">malloc succeeded?</text>
+<text class="f" x="701.0" y="137" text-anchor="middle">ft_node_new</text>
+<path class="p" d="M776 121H798" marker-end="url(#a)"/>
+<rect x="800" y="92" width="146" height="58" rx="8" fill="#fff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="t" x="873.0" y="117" text-anchor="middle">Add to <tspan style="fill:#3451b8;font-weight:600">stack a</tspan></text>
+<text class="f" x="873.0" y="137" text-anchor="middle">ft_node_add_back</text>
+<path class="p" d="M850 92V64H345V90" marker-end="url(#a)"/>
+<text class="l" x="597" y="57" text-anchor="middle">next number</text>
+<path class="p" d="M896 92V32H57V97" marker-end="url(#a)"/>
+<text class="l" x="476" y="25" text-anchor="middle">next argument</text>
+<path class="p" d="M188.0 150V202" marker-end="url(#a)"/>
+<text class="l" x="197.0" y="180" text-anchor="start">empty</text>
+<path class="p" d="M345.0 150V202" marker-end="url(#a)"/>
+<text class="l" x="354.0" y="180" text-anchor="start">no</text>
+<path class="p" d="M518.0 150V202" marker-end="url(#a)"/>
+<text class="l" x="527.0" y="180" text-anchor="start">no</text>
+<path class="p" d="M701.0 150V202" marker-end="url(#a)"/>
+<text class="l" x="710.0" y="180" text-anchor="start">no</text>
+<rect x="120" y="204" width="656" height="52" rx="8" fill="#fde4e1" stroke="#cf4a3c" stroke-width="1.6"/>
+<text x="448" y="235" text-anchor="middle" style="font-size:14px"><tspan style="font-weight:600">Error:</tspan> free the memory, print "Error" on stderr, exit with status 1</text>
+<path class="p" d="M873 150V202" marker-end="url(#a)"/>
+<text class="l" x="882" y="180" text-anchor="start">no more</text>
+<rect x="800" y="204" width="146" height="52" rx="26" fill="#dcf3e4" stroke="#2f9159" stroke-width="1.6"/>
+<text class="t" x="873" y="235" text-anchor="middle"><tspan style="fill:#3451b8;font-weight:600">Stack a</tspan> is ready</text>
 </svg>
