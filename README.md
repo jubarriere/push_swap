@@ -51,9 +51,9 @@ Run the program with a list of integers, and optional flags:
 
 ## Parsing
 
-Each argument is checked, then added at the bottom of `a`, so the first argument is the top of the stack. If a check fails, the program frees the stack, prints `Error` and exits.
+Flags are recognized first. Every other argument is split on spaces, so `3 2 1`, `"3 2 1"` and `"3 2" 1` give the same stack. Each number is checked, then added at the bottom of `a`: the first number is the top of the stack. If a check fails, the program frees the memory, prints `Error` and exits.
 
-![Parsing: each argument is checked, then added at the bottom of stack a](docs/parsing.svg)
+![Parsing: each argument is split on spaces, then each number is checked and added at the bottom of stack a](docs/parsing.svg)
 
 ## Sorting strategies
 
@@ -173,18 +173,15 @@ $ ./push_swap --bench 4 67 3 87 23 > /dev/null
 
 ```bash
 ./push_swap 2147483647 0 -2147483648 5 -1       # int limits
+./push_swap "3 2" 1                             # quoted list
 ./push_swap 3 2 3                               # Error
 
-ARG=$(shuf -i 0-9999 -n 100 | tr '\n' ' ')      # in zsh, use ${=ARG} below
-./push_swap $ARG | ./checker_linux $ARG
-valgrind --leak-check=full ./push_swap $ARG
+ARG=$(shuf -i 0-9999 -n 100 | tr '\n' ' ')
+./push_swap "$ARG" | ./checker_linux $ARG
+valgrind --leak-check=full ./push_swap "$ARG"
 ```
 
 All permutations of 1 to 6 numbers were also tested.
-
-## Known limitations
-
-- Each number must be a separate argument: a quoted list such as "3 2 1" displays `Error`.
 
 ## Contributions
 
