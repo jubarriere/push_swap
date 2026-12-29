@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:31:05 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/28 19:41:56 by alapraha         ###   ########.fr       */
+/*   Updated: 2026/12/29 18:41:41 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ int					ft_node_cost(t_node *a, t_node *b, t_node *node);
 /* PARSING */
 
 int					ft_parse_int(char *str, int *nb);
-void				ft_add_value(t_node **a, char *str);
+int					ft_add_value(t_node **a, char *str);
 void				ft_error(t_node **a);
 int					ft_is_unique(t_node *stack, int value);
 t_node				*ft_node_new(int value);
@@ -77,6 +77,8 @@ void				ft_node_add_back(t_node **stack, t_node *new);
 void				ft_stack_free(t_node **stack);
 int					ft_parse_flags(int *bench, char *str);
 int					ft_parse_strategy(t_data *data, char *str);
+void				ft_add_args(t_node **a, char *str);
+void				ft_free_tab(char **tab);
 
 /* OPERATIONS */
 
