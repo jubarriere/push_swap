@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 536" width="940" height="536" role="img" aria-labelledby="t d">
+<title id="t">Adaptive strategy</title>
+<desc id="d">1: measure disorder before any moves (ft_disorder = bad / total, from 0.00 sorted to 1.00 reversed). 2: ft_sort_adaptive handles sorted or size up to 3 directly, then picks ft_sort_simple for disorder under 0.2, ft_sort_medium for 0.2 to 0.5, and ft_sort_complex for 0.5 or above.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0 0L10 5L0 10z" fill="#5b6478"/>
+  </marker>
+</defs>
+<style>
+  text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1d2433;text-anchor:middle}
+  .n{font-size:15.5px;font-weight:600}
+  .c{font-size:14.5px;font-weight:600}
+  .s{font-size:13px;fill:#5b6478}
+  .sm{font-size:12px;fill:#5b6478}
+  .f{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:600}
+  .pa{fill:#3451b8;font-weight:600}
+  .pb{fill:#1f7a48;font-weight:600}
+  .po{fill:#b45309;font-weight:600}
+  .p{fill:none;stroke:#5b6478;stroke-width:1.8}
+</style>
+
+<!-- Background -->
+<rect width="940" height="536" rx="14" fill="#f6f7fa"/>
+
+<!-- ==================== PANEL 1: DISORDER METRIC ==================== -->
+<rect x="16" y="16" width="908" height="150" rx="12" fill="#eaedf4"/>
+<text class="n" x="470" y="44">1. Measure disorder before sorting (<tspan class="f">ft_disorder</tspan>)</text>
+
+<rect x="34" y="62" width="262" height="84" rx="8" fill="#fff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="n" x="165" y="88">Count pairs in wrong order</text>
+<text class="s" x="165" y="110">compare each number with every</text>
+<text class="s" x="165" y="128">number after it (<tspan class="f">cur &gt; next</tspan>)</text>
+
+<path class="p" d="M296 104H336" marker-end="url(#a)"/>
+
+<rect x="338" y="62" width="264" height="84" rx="8" fill="#fff3d6" stroke="#d9a520" stroke-width="1.6"/>
+<text class="n" x="470" y="88"><tspan class="f">disorder = (float)bad / total</tspan></text>
+<text class="s" x="470" y="111"><tspan class="pb">0.00</tspan> = already sorted</text>
+<text class="s" x="470" y="130"><tspan class="po">1.00</tspan> = completely reversed</text>
+
+<path class="p" d="M602 104H642" marker-end="url(#a)"/>
+
+<rect x="644" y="62" width="262" height="84" rx="8" fill="#fff" stroke="#b9c0ce" stroke-width="1.6"/>
+<text class="n" x="775" y="87">Example: <tspan class="f">[1, 3, 2]</tspan></text>
+<text class="sm" x="775" y="109"><tspan class="f">(1,3)</tspan> ok · <tspan class="f">(1,2)</tspan> ok · <tspan class="f">(3,2)</tspan> <tspan class="po">bad</tspan></text>
+<text class="s" x="775" y="130" style="fill:#1d2433"><tspan class="f">1 / 3 = 0.33</tspan> (medium)</text>
+
+<!-- ==================== PANEL 2: ADAPTIVE SELECTOR ==================== -->
+<rect x="16" y="180" width="908" height="340" rx="12" fill="#eaedf4"/>
+<text class="n" x="470" y="208">2. Select the strategy (<tspan class="f">ft_sort_adaptive</tspan>)</text>
+
+<!-- Top guard / small stack card -->
+<rect x="200" y="224" width="540" height="58" rx="8" fill="#fff3d6" stroke="#d9a520" stroke-width="1.6"/>
+<text class="n" x="470" y="248">Already sorted → <tspan class="f">return</tspan>   |   <tspan class="f">stack_size ≤ 3</tspan> → <tspan class="f">ft_sort_three</tspan> (O(1))</text>
+<text class="s" x="470" y="269">Otherwise choose the algorithm from <tspan class="f">disorder</tspan></text>
+
+<!-- Branches to 3 strategies -->
+<path class="p" d="M350 282V304H172V326" marker-end="url(#a)"/>
+<path class="p" d="M470 282V326" marker-end="url(#a)"/>
+<path class="p" d="M590 282V304H768V326" marker-end="url(#a)"/>
+
+<!-- Low disorder card -->
+<rect x="34" y="328" width="276" height="110" rx="8" fill="#fff" stroke="#2f9159" stroke-width="1.6"/>
+<text class="n" x="172" y="354"><tspan class="pb">disorder &lt; 0.2</tspan></text>
+<text class="sm" x="172" y="373">Low disorder (almost sorted)</text>
+<text class="c" x="172" y="399"><tspan class="f">ft_sort_simple</tspan></text>
+<text class="s" x="172" y="422">Turk algorithm · <tspan style="fill:#1d2433;font-weight:600">O(n²)</tspan></text>
+
+<!-- Medium disorder card -->
+<rect x="332" y="328" width="276" height="110" rx="8" fill="#fff" stroke="#d9a520" stroke-width="1.6"/>
+<text class="n" x="470" y="354"><tspan class="po">0.2 ≤ disorder &lt; 0.5</tspan></text>
+<text class="sm" x="470" y="373">Medium disorder</text>
+<text class="c" x="470" y="399"><tspan class="f">ft_sort_medium</tspan></text>
+<text class="s" x="470" y="422">Chunk sort · <tspan style="fill:#1d2433;font-weight:600">O(n√n)</tspan></text>
+
+<!-- High disorder card -->
+<rect x="630" y="328" width="276" height="110" rx="8" fill="#fff" stroke="#4a68c9" stroke-width="1.6"/>
+<text class="n" x="768" y="354"><tspan class="pa">disorder ≥ 0.5</tspan></text>
+<text class="sm" x="768" y="373">High disorder (shuffled / reversed)</text>
+<text class="c" x="768" y="399"><tspan class="f">ft_sort_complex</tspan></text>
+<text class="s" x="768" y="422">Radix sort · <tspan style="fill:#1d2433;font-weight:600">O(n log n)</tspan></text>
+
+<!-- Bottom space complexity strip -->
+<rect x="34" y="454" width="872" height="48" rx="8" fill="#fff" stroke="#cfd5e1" stroke-width="1.4"/>
+<text class="s" x="470" y="475" style="fill:#1d2433"><tspan style="font-weight:600">Space (memory): O(n)</tspan> in every case</text>
+<text class="sm" x="470" y="493">Every strategy moves the same <tspan class="f">n</tspan> nodes between <tspan class="pa">stack a</tspan> and <tspan class="pb">stack b</tspan>, without creating new nodes while sorting.</text>
+</svg>
