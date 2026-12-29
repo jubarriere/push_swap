@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:23:01 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/28 19:34:06 by alapraha         ###   ########.fr       */
+/*   Updated: 2026/12/29 19:24:04 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	main(int argc, char **argv)
 	{
 		if (ft_parse_flags(&bench, argv[i]) == 0 && ft_parse_strategy(&data,
 				argv[i]) == 0)
-			ft_add_value(&data.a, argv[i]);
+			ft_add_args(&data.a, argv[i]);
 		i++;
 	}
 	disorder = ft_disorder(data.a);
