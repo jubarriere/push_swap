@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 19:49:03 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/29 19:58:10 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/30 01:41:12 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,13 +69,20 @@ t_node	*ft_cheapest_b(t_node *a, t_node *b)
 {
 	t_node	*cur;
 	t_node	*best;
+	int		cost;
+	int		best_cost;
 
-	cur = b;
 	best = b;
+	best_cost = ft_node_cost(a, b, best);
+	cur = best->next;
 	while (cur)
 	{
-		if (ft_node_cost(a, b, cur) < ft_node_cost(a, b, best))
+		cost = ft_node_cost(a, b, cur);
+		if (cost < best_cost)
+		{
 			best = cur;
+			best_cost = cost;
+		}
 		cur = cur->next;
 	}
 	return (best);
