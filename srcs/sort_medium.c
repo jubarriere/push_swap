@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 17:47:35 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/27 21:27:51 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/30 01:21:01 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static int	ft_sqrt(int size)
 	return (chunk);
 }
 
-static void	push_chunks_to_b(t_data *data, int chunk_size)
+static void	ft_push_chunks_to_b(t_data *data, int chunk_size)
 {
 	int	pushed;
 	int	rank;
@@ -49,7 +49,7 @@ static void	push_chunks_to_b(t_data *data, int chunk_size)
 	}
 }
 
-static void	push_back_to_a(t_data *data)
+static void	ft_push_back_to_a(t_data *data)
 {
 	t_node	*max;
 	int		pos;
@@ -83,6 +83,6 @@ void	ft_sort_medium(t_data *data)
 		return ;
 	size_a = ft_stack_size(data->a);
 	chunk_size = ft_sqrt(size_a);
-	push_chunks_to_b(data, chunk_size);
-	push_back_to_a(data);
+	ft_push_chunks_to_b(data, chunk_size);
+	ft_push_back_to_a(data);
 }

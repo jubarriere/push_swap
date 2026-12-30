@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 14:22:29 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/27 21:27:33 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/30 01:26:24 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static int	ft_get_max_bits(int size_a)
 	return (max_bits);
 }
 
-static void	sort_by_bit(t_data *data, int size_a, int bit)
+static void	ft_sort_by_bit(t_data *data, int size_a, int bit)
 {
 	int	rank;
 	int	bit_value;
@@ -56,7 +56,7 @@ void	ft_sort_complex(t_data *data)
 	bit = 0;
 	while (bit < max_bits)
 	{
-		sort_by_bit(data, size_a, bit);
+		ft_sort_by_bit(data, size_a, bit);
 		bit++;
 	}
 }
