@@ -6,12 +6,12 @@
 /*   By: alapraha <alapraha@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 09:51:13 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/19 13:09:52 by alapraha         ###   ########.fr       */
+/*   Updated: 2026/12/30 01:22:31 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
 
-static int	swap(t_node **stack)
+static int	ft_swap(t_node **stack)
 {
 	t_node	*tmp;
 
@@ -26,7 +26,7 @@ static int	swap(t_node **stack)
 
 void	sa(t_data *data)
 {
-	if (swap(&data->a) == 1)
+	if (ft_swap(&data->a) == 1)
 	{
 		write(1, "sa\n", 3);
 		data->count[SA]++;
@@ -35,7 +35,7 @@ void	sa(t_data *data)
 
 void	sb(t_data *data)
 {
-	if (swap(&data->b) == 1)
+	if (ft_swap(&data->b) == 1)
 	{
 		write(1, "sb\n", 3);
 		data->count[SB]++;
@@ -49,9 +49,9 @@ void	ss(t_data *data)
 
 	a_swapped = 0;
 	b_swapped = 0;
-	if (swap(&data->a) == 1)
+	if (ft_swap(&data->a) == 1)
 		a_swapped = 1;
-	if (swap(&data->b) == 1)
+	if (ft_swap(&data->b) == 1)
 		b_swapped = 1;
 	if (a_swapped == 1 || b_swapped == 1)
 	{

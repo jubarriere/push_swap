@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 18:46:30 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/28 19:08:46 by alapraha         ###   ########.fr       */
+/*   Updated: 2026/12/30 01:45:22 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	ft_print_strategy(t_data *data, float disorder)
 {
-	char	*strategy;
+	char	*complexity;
 
 	if (data->strategy == SIMPLE)
 		ft_putstr_fd("[bench] strategy: Simple / O(n²)\n", 2);
@@ -25,12 +25,12 @@ void	ft_print_strategy(t_data *data, float disorder)
 	else
 	{
 		if (disorder < 0.2)
-			strategy = "O(n²)\n";
+			complexity = "O(n²)\n";
 		else if (disorder < 0.5)
-			strategy = "O(n√n)\n";
+			complexity = "O(n√n)\n";
 		else
-			strategy = "O(n log n)\n";
+			complexity = "O(n log n)\n";
 		ft_putstr_fd("[bench] strategy: Adaptive / ", 2);
-		ft_putstr_fd(strategy, 2);
+		ft_putstr_fd(complexity, 2);
 	}
 }

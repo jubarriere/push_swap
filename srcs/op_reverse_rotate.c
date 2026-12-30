@@ -6,13 +6,13 @@
 /*   By: alapraha <alapraha@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 10:18:28 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/19 14:14:45 by alapraha         ###   ########.fr       */
+/*   Updated: 2026/12/30 01:24:20 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	rev_rotate_stack(t_node **stack)
+static int	ft_rev_rotate_stack(t_node **stack)
 {
 	t_node	*last;
 	t_node	*before_last;
@@ -31,7 +31,7 @@ static int	rev_rotate_stack(t_node **stack)
 
 void	rra(t_data *data)
 {
-	if (rev_rotate_stack(&data->a) == 1)
+	if (ft_rev_rotate_stack(&data->a) == 1)
 	{
 		write(1, "rra\n", 4);
 		data->count[RRA]++;
@@ -40,7 +40,7 @@ void	rra(t_data *data)
 
 void	rrb(t_data *data)
 {
-	if (rev_rotate_stack(&data->b) == 1)
+	if (ft_rev_rotate_stack(&data->b) == 1)
 	{
 		write(1, "rrb\n", 4);
 		data->count[RRB]++;
@@ -54,9 +54,9 @@ void	rrr(t_data *data)
 
 	a_rotated = 0;
 	b_rotated = 0;
-	if (rev_rotate_stack(&data->a) == 1)
+	if (ft_rev_rotate_stack(&data->a) == 1)
 		a_rotated = 1;
-	if (rev_rotate_stack(&data->b) == 1)
+	if (ft_rev_rotate_stack(&data->b) == 1)
 		b_rotated = 1;
 	if (a_rotated == 1 || b_rotated == 1)
 	{

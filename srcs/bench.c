@@ -6,7 +6,7 @@
 /*   By: alapraha <alapraha@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 19:18:51 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/28 19:07:24 by alapraha         ###   ########.fr       */
+/*   Updated: 2026/12/30 01:09:52 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,21 +39,7 @@ float	ft_disorder(t_node *a)
 	return ((float)bad / total);
 }
 
-void	ft_print_disorder(float disorder)
-{
-	int	percent;
-
-	percent = disorder * 10000 + 0.5;
-	ft_putstr_fd("[bench] disorder: ", 2);
-	ft_putnbr_fd(percent / 100, 2);
-	ft_putchar_fd('.', 2);
-	if (percent % 100 < 10)
-		ft_putnbr_fd(0, 2);
-	ft_putnbr_fd(percent % 100, 2);
-	ft_putstr_fd("%\n", 2);
-}
-
-int	ft_total_ops(t_data *data)
+static int	ft_total_ops(t_data *data)
 {
 	int	i;
 	int	total;
@@ -68,7 +54,21 @@ int	ft_total_ops(t_data *data)
 	return (total);
 }
 
-void	ft_print_op(char *name, int count)
+static void	ft_print_disorder(float disorder)
+{
+	int	percent;
+
+	percent = disorder * 10000 + 0.5;
+	ft_putstr_fd("[bench] disorder: ", 2);
+	ft_putnbr_fd(percent / 100, 2);
+	ft_putchar_fd('.', 2);
+	if (percent % 100 < 10)
+		ft_putnbr_fd(0, 2);
+	ft_putnbr_fd(percent % 100, 2);
+	ft_putstr_fd("%\n", 2);
+}
+
+static void	ft_print_op(char *name, int count)
 {
 	ft_putchar_fd(' ', 2);
 	ft_putstr_fd(name, 2);

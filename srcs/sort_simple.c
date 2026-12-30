@@ -6,50 +6,13 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 22:04:48 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/26 21:52:03 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/29 19:54:00 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_node	*ft_find_target_a(t_node *a, int value_b)
-{
-	t_node	*target_a;
-	t_node	*cur;
-
-	cur = a;
-	target_a = NULL;
-	while (cur)
-	{
-		if (cur->value > value_b)
-		{
-			if (!target_a || cur->value < target_a->value)
-				target_a = cur;
-		}
-		cur = cur->next;
-	}
-	if (!target_a)
-		target_a = ft_find_min(a);
-	return (target_a);
-}
-
-t_node	*ft_cheapest_b(t_node *a, t_node *b)
-{
-	t_node	*cur;
-	t_node	*best;
-
-	cur = b;
-	best = b;
-	while (cur)
-	{
-		if (ft_node_cost(a, b, cur) < ft_node_cost(a, b, best))
-			best = cur;
-		cur = cur->next;
-	}
-	return (best);
-}
-
-void	ft_move_rest(t_data *data, int cost_a, int cost_b)
+static void	ft_move_rest(t_data *data, int cost_a, int cost_b)
 {
 	while (cost_a > 0)
 	{
@@ -73,7 +36,7 @@ void	ft_move_rest(t_data *data, int cost_a, int cost_b)
 	}
 }
 
-void	ft_move(t_data *data, int cost_a, int cost_b)
+static void	ft_move(t_data *data, int cost_a, int cost_b)
 {
 	while (cost_a > 0 && cost_b > 0)
 	{

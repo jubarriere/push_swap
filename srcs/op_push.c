@@ -6,12 +6,12 @@
 /*   By: alapraha <alapraha@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 10:01:55 by alapraha          #+#    #+#             */
-/*   Updated: 2026/12/19 14:57:53 by alapraha         ###   ########.fr       */
+/*   Updated: 2026/12/30 01:24:44 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
 
-static int	push(t_node **src, t_node **dst)
+static int	ft_push(t_node **src, t_node **dst)
 {
 	t_node	*to_push;
 
@@ -26,7 +26,7 @@ static int	push(t_node **src, t_node **dst)
 
 void	pa(t_data *data)
 {
-	if (push(&data->b, &data->a) == 1)
+	if (ft_push(&data->b, &data->a) == 1)
 	{
 		write(1, "pa\n", 3);
 		data->count[PA]++;
@@ -35,7 +35,7 @@ void	pa(t_data *data)
 
 void	pb(t_data *data)
 {
-	if (push(&data->a, &data->b) == 1)
+	if (ft_push(&data->a, &data->b) == 1)
 	{
 		write(1, "pb\n", 3);
 		data->count[PB]++;
