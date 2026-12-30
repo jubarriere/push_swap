@@ -6,13 +6,13 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 14:22:54 by julbarri          #+#    #+#             */
-/*   Updated: 2026/12/29 18:41:06 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/29 19:42:31 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_parse_int(char *str, int *nb)
+static int	ft_parse_int(char *str, int *nb)
 {
 	int		i;
 	long	res;
@@ -40,7 +40,7 @@ int	ft_parse_int(char *str, int *nb)
 	return (1);
 }
 
-int	ft_add_value(t_node **a, char *str)
+static int	ft_add_value(t_node **a, char *str)
 {
 	int		value;
 	t_node	*new;
@@ -56,7 +56,7 @@ int	ft_add_value(t_node **a, char *str)
 	return (1);
 }
 
-void	ft_free_tab(char **tab)
+static void	ft_free_tab(char **tab)
 {
 	int	i;
 
